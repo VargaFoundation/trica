@@ -93,3 +93,9 @@ Nothing here replaces a run against a real cluster. In particular:
   that changes between Kubernetes releases (for example `Endpoints`
   deprecation in favour of EndpointSlices) is not modelled because the collector
   does not read those resources yet.
+
+## Synthesised in the tests
+
+`cronjob_test.go` adds, in memory (synthesised, nothing recorded), more runs of
+the `k3s-1.31/` CronJob `shop-backup` with a running pod, a standalone Job with
+its pod, and a Job whose CronJob is absent from the snapshot.

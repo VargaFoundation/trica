@@ -29,8 +29,11 @@ on which node, owned by what) and carry no manifest, environment or argument.
    with the impact of the servers). The node finds its device by `hw_uuid`, as in the kubernetes
    collector.
 4. **A Job's pods attach to its CronJob**, as one `cronjob` workload, when `kube_job_owner` names
-   it; otherwise the Job is a `job` workload. This differs from the kubernetes collector (job
-   workloads and a cronjob `served_by` job): the series give no reason to keep one object per run.
+   it; otherwise the Job is a `job` workload. *Amendment 2026-12-08:* the kubernetes collector now
+   does the same (it used to make one `job` workload per run, `served_by` its CronJob: ~3,000 absent
+   objects a day on a busy cluster, which exhausted the server's memory); both agree, and the old
+   job workloads are simply no longer claimed, so the engine marks them `absent` (nothing is
+   deleted).
 5. **The environment `kind` is not set** here: the Argo CD view owns it.
 6. **Options**: `cluster` (required), `environment` (default the cluster), `selector` (extra matchers
    to bridle a shared database), `finished_pods` (default false: Succeeded and Failed pods are noise).
