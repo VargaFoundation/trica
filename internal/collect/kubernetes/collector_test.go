@@ -99,8 +99,8 @@ func TestFinishedPods(t *testing.T) {
 		if _, ok := b.Lookup(backup); ok {
 			t.Errorf("the Succeeded pod %s was collected", backup)
 		}
-		if !relate(b, "served_by", "workload/shop/cronjob/shop-backup", "workload/shop/job/shop-backup-28812340") {
-			t.Error("the job of the finished pod must stay")
+		if _, ok := b.Lookup("workload/shop/job/shop-backup-28812340"); ok {
+			t.Error("a Job started by a CronJob is not a workload")
 		}
 		var selectors []string
 		for _, r := range f.Requests() {
@@ -131,8 +131,8 @@ func TestFinishedPods(t *testing.T) {
 			t.Errorf("%d pods, want 17", n)
 		}
 		wantAttrs(t, object(t, b, backup), map[string]any{"phase": "Succeeded"})
-		if !relate(b, "served_by", "workload/shop/job/shop-backup-28812340", backup) {
-			t.Error("the finished pod is not served by its job")
+		if !relate(b, "served_by", "workload/shop/cronjob/shop-backup", backup) {
+			t.Error("the finished pod is not served by its cronjob")
 		}
 		for _, r := range f.Requests() {
 			if r.Resource == "pods" && r.FieldSelector != "" {
@@ -205,8 +205,8 @@ func TestK3sCluster(t *testing.T) {
 	})
 
 	t.Run("workloads", func(t *testing.T) {
-		if n := count(b, "workload"); n != 11 {
-			t.Fatalf("%d workloads, want 11", n)
+		if n := count(b, "workload"); n != 10 {
+			t.Fatalf("%d workloads, want 10", n)
 		}
 		web := object(t, b, "workload/shop/deployment/shop-web")
 		if web.Parent != "ns/shop" || web.Identity["uid"] != "00000000-0000-4000-8000-000000000020" {
@@ -223,8 +223,8 @@ func TestK3sCluster(t *testing.T) {
 		if _, ok := cron.Attributes["replicas"]; ok {
 			t.Error("a cronjob has no replicas")
 		}
-		if !relate(b, "served_by", "workload/shop/cronjob/shop-backup", "workload/shop/job/shop-backup-28812340") {
-			t.Error("the job is not served by its cronjob")
+		if _, ok := b.Lookup("workload/shop/job/shop-backup-28812340"); ok {
+			t.Error("a Job started by a CronJob is not a workload (ADR 0070)")
 		}
 		if _, ok := b.Lookup("workload/shop/replicaset/shop-web-7d9f8c6b5"); ok {
 			t.Error("a ReplicaSet is an implementation detail of its Deployment, not a workload")
@@ -533,7 +533,7 @@ func TestFailures(t *testing.T) {
 			scope:     sdk.ScopePartial,
 			objects:   true,
 			errHas:    "pods:",
-			wantCount: map[string]int{"k8s_node": 3, "pod": 0, "workload": 11, "k8s_service": 6, "vm": 2},
+			wantCount: map[string]int{"k8s_node": 3, "pod": 0, "workload": 10, "k8s_service": 6, "vm": 2},
 		},
 		{
 			name: "list cannot be decoded",

@@ -4,7 +4,6 @@ import (
 	"sort"
 	"strings"
 
-	batchv1 "k8s.io/api/batch/v1"
 	corev1 "k8s.io/api/core/v1"
 	networkingv1 "k8s.io/api/networking/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -52,6 +51,11 @@ type builder struct {
 	workloads       map[types.UID]string
 	replicaSetOwner map[types.UID]types.UID
 	podWorkload     map[string]string // pod ref -> workload ref
+	// jobOwner maps the UID of a Job started by a CronJob of the snapshot to
+	// that CronJob's UID. Such a Job is not a workload (one per run would
+	// grow without bound, ~3,000 a day on a busy cluster): its pods attach to
+	// the CronJob, as ReplicaSet pods attach to their Deployment.
+	jobOwner map[types.UID]types.UID
 
 	// The application layer (ADR 0069).
 	cfg *config
@@ -78,7 +82,7 @@ func buildBatch(b *sdk.Batch, cfg *config, snap *snapshot) {
 		nsEnv: map[string]string{}, argo: map[string]argoEntry{}, workloadInstance: map[string]string{},
 		svcInstances: map[string][]string{}, instances: map[string]bool{}, links: map[string]bool{},
 		nodes: map[string]string{}, namespaces: map[string]string{}, services: map[string]string{},
-		workloads: map[types.UID]string{}, replicaSetOwner: map[types.UID]types.UID{}, podWorkload: map[string]string{},
+		workloads: map[types.UID]string{}, replicaSetOwner: map[types.UID]types.UID{}, jobOwner: map[types.UID]types.UID{}, podWorkload: map[string]string{},
 	}
 	b.Object(clusterRef, "k8s_cluster").
 		Identify("name", cluster).
@@ -222,10 +226,16 @@ func (x *builder) workloadObjects() {
 			images: images(c.Spec.JobTemplate.Spec.Template.Spec.Containers),
 			labels: mergeLabels(c.Labels, c.Spec.JobTemplate.Spec.Template.Labels)})
 	}
-	jobs := map[types.UID]*batchv1.Job{}
+	crons := map[types.UID]bool{}
+	for _, c := range x.snap.cronjobs {
+		crons[c.UID] = true
+	}
 	for i := range x.snap.jobs {
 		j := &x.snap.jobs[i]
-		jobs[j.UID] = j
+		if owner := controller(j.OwnerReferences); owner != nil && crons[owner.UID] {
+			x.jobOwner[j.UID] = owner.UID
+			continue
+		}
 		all = append(all, workloadInfo{kind: "job", namespace: j.Namespace, name: j.Name, uid: j.UID,
 			images: images(j.Spec.Template.Spec.Containers)})
 	}
@@ -257,17 +267,6 @@ func (x *builder) workloadObjects() {
 	for _, rs := range x.snap.replicasets {
 		if owner := controller(rs.OwnerReferences); owner != nil {
 			x.replicaSetOwner[rs.UID] = owner.UID
-		}
-	}
-	// A Job started by a CronJob is served by it.
-	for _, w := range all {
-		if w.kind != "job" {
-			continue
-		}
-		if owner := controller(jobs[w.uid].OwnerReferences); owner != nil {
-			if cron, ok := x.workloads[owner.UID]; ok {
-				x.b.Relate("served_by", cron, x.workloads[w.uid])
-			}
 		}
 	}
 }
@@ -307,6 +306,9 @@ func (x *builder) pods() {
 			uid := owner.UID
 			if top, ok := x.replicaSetOwner[uid]; ok {
 				uid = top
+			}
+			if cron, ok := x.jobOwner[uid]; ok {
+				uid = cron
 			}
 			if w, ok := x.workloads[uid]; ok {
 				x.b.Relate("served_by", w, ref)
