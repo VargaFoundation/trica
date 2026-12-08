@@ -35,6 +35,8 @@ type ExportOptions struct {
 // Export reads the inventory into a Document. It never exports a sensitive
 // attribute, in the current state or in the history, and says how many it left out.
 func Export(ctx context.Context, s *store.Store, reg *schema.Registry, opt ExportOptions) (*Document, error) {
+	// Every object, absent ones included: an export is the history, and a
+	// restore must find them (the in-memory readers use PresentObjects).
 	objs, err := s.AllObjects(ctx)
 	if err != nil {
 		return nil, err

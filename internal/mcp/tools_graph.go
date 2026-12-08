@@ -6,7 +6,23 @@ import (
 	"sort"
 
 	"github.com/VargaFoundation/trica/internal/api"
+	"github.com/VargaFoundation/trica/internal/graph"
+	"github.com/VargaFoundation/trica/internal/store"
 )
+
+// requirePresent refuses an object that is absent. The dependency graph holds
+// what exists (ADR 0011, amendment of 2026-12-08): an absent object is not in
+// it, so an impact or a path from or to it cannot be computed, and saying
+// "not in the graph yet" would be wrong. object_summary and get_object, which
+// read the store, still show it.
+func requirePresent(objs ...*store.Object) error {
+	for _, o := range objs {
+		if o != nil && o.Status == graph.StatusAbsent {
+			return api.BadRequest("%s is absent (no source sees it any more): the dependency graph holds only what exists; object_summary shows its history", o.Display)
+		}
+	}
+	return nil
+}
 
 const (
 	descImpact = `What goes down or degrades if objects fail: "if I power off sw-core-01, which applications fall" is impact_analysis{objects:["sw-core-01"], affected_types:["application"]}. ` +
@@ -54,6 +70,12 @@ func (s *Server) toolImpact(t *tc, in ImpactInput) (any, error) {
 	}
 	anchors, err := t.resolveAll(in.Anchors)
 	if err != nil {
+		return nil, err
+	}
+	if err := requirePresent(failed...); err != nil {
+		return nil, err
+	}
+	if err := requirePresent(anchors...); err != nil {
 		return nil, err
 	}
 	failedIDs, anchorIDs := make([]string, 0, len(failed)), make([]string, 0, len(anchors))
@@ -158,6 +180,9 @@ func (s *Server) toolPath(t *tc, in PathInput) (any, error) {
 	}
 	to, err := t.resolve(in.To)
 	if err != nil {
+		return nil, err
+	}
+	if err := requirePresent(from, to); err != nil {
 		return nil, err
 	}
 	rels := in.RelationTypes

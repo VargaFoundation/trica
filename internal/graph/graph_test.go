@@ -60,7 +60,7 @@ type fakeLoader struct {
 	release chan struct{}
 }
 
-func (f *fakeLoader) AllObjects(context.Context) ([]*store.Object, error) {
+func (f *fakeLoader) PresentObjects(context.Context) ([]*store.Object, error) {
 	f.loads.Add(1)
 	if f.release != nil {
 		<-f.release
@@ -68,7 +68,7 @@ func (f *fakeLoader) AllObjects(context.Context) ([]*store.Object, error) {
 	return f.w.objs, f.objErr
 }
 
-func (f *fakeLoader) CurrentRelations(context.Context) ([]store.Relation, error) {
+func (f *fakeLoader) PresentRelations(context.Context) ([]store.Relation, error) {
 	return f.w.rels, f.relErr
 }
 

@@ -94,10 +94,12 @@ func Build(objects []*store.Object, relations []store.Relation, reg *schema.Regi
 	return s
 }
 
-// Loader reads the current objects and relations.
+// Loader reads the objects that exist (not absent) and the current relations
+// between them: the snapshot holds what exists (ADR 0011, amendment of
+// 2026-12-08).
 type Loader interface {
-	AllObjects(ctx context.Context) ([]*store.Object, error)
-	CurrentRelations(ctx context.Context) ([]store.Relation, error)
+	PresentObjects(ctx context.Context) ([]*store.Object, error)
+	PresentRelations(ctx context.Context) ([]store.Relation, error)
 }
 
 // Cache keeps the latest snapshot and rebuilds it when told the inventory
@@ -169,12 +171,12 @@ func (c *Cache) Refresh(ctx context.Context) (*Snapshot, error) {
 	// Clear first: a commit landing during the load marks it dirty again.
 	c.dirty.Store(false)
 	c.dirtySince.Store(0)
-	objs, err := c.loader.AllObjects(ctx)
+	objs, err := c.loader.PresentObjects(ctx)
 	if err != nil {
 		c.Invalidate()
 		return nil, err
 	}
-	rels, err := c.loader.CurrentRelations(ctx)
+	rels, err := c.loader.PresentRelations(ctx)
 	if err != nil {
 		c.Invalidate()
 		return nil, err

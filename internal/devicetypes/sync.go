@@ -101,7 +101,7 @@ func describe(b *sdk.Batch, m *Model) string {
 // Sync matches every device of the inventory against ix and submits the
 // result to the engine. It reads the inventory and writes nothing itself.
 func Sync(ctx context.Context, e *reconcile.Engine, ix *Index, author string) (*reconcile.Result, []Link, error) {
-	objs, err := e.Store.AllObjects(ctx)
+	objs, err := e.Store.PresentObjects(ctx)
 	if err != nil {
 		return nil, nil, fmt.Errorf("devicetypes: read devices: %w", err)
 	}

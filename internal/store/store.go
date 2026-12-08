@@ -694,7 +694,34 @@ func (s *Store) CurrentRelationsBetween(ctx context.Context, typ, fromType, toTy
 	return scanRelations(rows)
 }
 
-// AllObjects returns every object; used to build the graph cache.
+// PresentObjects returns every object that is not absent: what exists. It
+// is the read behind the in-memory readers (the graph cache, the cabling
+// deduction, the device-type sync): an object nobody sees any more stays in
+// the database for its history, and a long-lived inventory holds far more of
+// them than live ones (a CronJob run, a pod that ended), so loading them all
+// costs memory for nothing. A full dump (export) uses AllObjects.
+func (s *Store) PresentObjects(ctx context.Context) ([]*Object, error) {
+	rows, err := s.Pool.Query(ctx, `SELECT `+objectCols+` FROM objects WHERE status <> 'absent'`)
+	if err != nil {
+		return nil, err
+	}
+	return collectObjects(rows)
+}
+
+// PresentRelations returns the current relations whose two ends are not
+// absent: the edges PresentObjects can place.
+func (s *Store) PresentRelations(ctx context.Context) ([]Relation, error) {
+	rows, err := s.Pool.Query(ctx, `SELECT r.id, r.type, r.from_id, r.to_id, r.attrs, r.source, r.confidence, lower(r.valid), upper(r.valid) FROM relations r
+		JOIN objects f ON f.id = r.from_id AND f.status <> 'absent'
+		JOIN objects t ON t.id = r.to_id AND t.status <> 'absent'
+		WHERE upper_inf(r.valid)`)
+	if err != nil {
+		return nil, err
+	}
+	return scanRelations(rows)
+}
+
+// AllObjects returns every object, absent ones included: a full dump.
 func (s *Store) AllObjects(ctx context.Context) ([]*Object, error) {
 	rows, err := s.Pool.Query(ctx, `SELECT `+objectCols+` FROM objects`)
 	if err != nil {
