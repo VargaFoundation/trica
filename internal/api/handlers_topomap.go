@@ -20,11 +20,11 @@ func (s *Server) mapSnapshot(c *call) (*graph.Snapshot, error) {
 	if s.graph != nil {
 		return s.graph.Recent(c.ctx(), s.mapStale)
 	}
-	objs, err := s.st.AllObjects(c.ctx())
+	objs, err := s.st.PresentObjects(c.ctx())
 	if err != nil {
 		return nil, err
 	}
-	rels, err := s.st.CurrentRelations(c.ctx())
+	rels, err := s.st.PresentRelations(c.ctx())
 	if err != nil {
 		return nil, err
 	}

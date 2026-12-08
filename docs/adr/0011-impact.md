@@ -95,3 +95,25 @@ application is down, whatever runs elsewhere; one production instance of two dow
 non-production instance down: the instance shows it, the application is untouched.
 `TestImpactApplicationFollowsProduction` and `TestImpactAbsentProdEnvironmentIsNotProduction`
 guard it; `TestImpactApplicationWithAnInstanceLeft` (no environment kind known) is unchanged.
+
+## Amendment (2026-12-08): the snapshot holds what exists
+
+The graph cache loaded every object, absent ones included, and a long-lived inventory holds mostly
+absent ones (production: 172,235 of 175,978, after a year of CronJob runs and finished pods): the
+server was OOMKilled loading them. `graph.Loader` now reads `PresentObjects` and `PresentRelations`
+(objects whose status is not `absent`, and current relations whose two ends are not absent). The same
+reads feed the other in-memory readers: the topology map (ADR 0051), the cabling deduction and the
+device-type sync. `inventoryio.Export` keeps `AllObjects`: a dump is the history.
+
+What changes for a reader of the snapshot:
+
+- `impact_analysis`: nothing for the result, the rules already ignored absent objects. A failed or
+  anchor object that is absent is refused with "is absent" instead of a misleading "not in the graph yet".
+- `network_path`: a path can no longer cross an absent object or cable (it could before: `walk` did
+  not look at the status). An absent end is refused with "is absent".
+- `object_summary`, `get_object`, `search`, TQL (`status:absent`): read the store, unchanged.
+- Topology map, deduction: they already skipped absent objects; an absent object that was an endpoint
+  of a relation is now simply missing, as an unknown endpoint was.
+- Device-type sync: absent devices are no longer matched to a model (no model link is written for them).
+
+Tests: `TestCacheLoadsOnlyWhatExists`, `TestAbsentObjectsAreRefusedByTheGraphToolsAndStillReadable`.

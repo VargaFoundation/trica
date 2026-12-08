@@ -54,11 +54,11 @@ func (d *Deducer) log() *slog.Logger {
 // which closes its relation), then open and resolve cable discrepancies.
 func (d *Deducer) Run(ctx context.Context) (*Report, error) {
 	start := d.now()
-	objs, err := d.Store.AllObjects(ctx)
+	objs, err := d.Store.PresentObjects(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("deduce: read objects: %w", err)
 	}
-	rels, err := d.Store.CurrentRelations(ctx)
+	rels, err := d.Store.PresentRelations(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("deduce: read relations: %w", err)
 	}
