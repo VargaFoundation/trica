@@ -549,7 +549,9 @@ func proposal(id int, status string) obj {
 func (a *api) list(q url.Values) obj {
 	typ := q.Get("type")
 	// The picker's text, without its status clause: a substring of the display name.
-	text := strings.ToLower(strings.TrimSpace(strings.SplitN(q.Get("q"), "(status:", 2)[0]))
+	// A "-role:a,b" clause (the fleet board leaves end-user devices out, ADR 0073)
+	// excludes those roles and is not part of the text.
+	text, excluded := withoutRoleExclusion(strings.SplitN(q.Get("q"), "(status:", 2)[0])
 	mounted := map[string]bool{}
 	for _, r := range a.inv.relations {
 		if r.typ == "mounted_in" {
@@ -562,6 +564,9 @@ func (a *api) list(q url.Values) obj {
 			continue
 		}
 		if text != "" && !strings.Contains(strings.ToLower(o["display"].(string)), text) {
+			continue
+		}
+		if attrs, ok := o["attributes"].(obj); ok && excluded[fmt.Sprint(attrs["role"])] {
 			continue
 		}
 		if q.Get("mounted") == "false" && mounted[o["id"].(string)] {
@@ -967,4 +972,21 @@ func (a *api) measures() map[string]measure {
 		out[id] = measure{rx: rx, tx: tx, speed: speed, oper: oper}
 	}
 	return out
+}
+
+// withoutRoleExclusion splits a list query into its text (lower-cased, a
+// substring of the display name) and the roles a "-role:a,b" term excludes.
+func withoutRoleExclusion(q string) (string, map[string]bool) {
+	excluded := map[string]bool{}
+	var words []string
+	for _, w := range strings.Fields(q) {
+		if roles, ok := strings.CutPrefix(w, "-role:"); ok {
+			for _, r := range strings.Split(roles, ",") {
+				excluded[r] = true
+			}
+			continue
+		}
+		words = append(words, w)
+	}
+	return strings.ToLower(strings.Join(words, " ")), excluded
 }
