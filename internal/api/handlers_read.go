@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/graalsystems/trica/internal/airflow"
+	"github.com/graalsystems/trica/internal/place"
 	"github.com/graalsystems/trica/internal/reconcile"
 	"github.com/graalsystems/trica/internal/schema"
 	"github.com/graalsystems/trica/internal/search"
@@ -221,7 +222,11 @@ func restrictMounted(parsed *tql.Query, mounted string) error {
 	case "true":
 		node = tql.Pred{Field: "rel.mounted_in", Op: tql.OpEq, Values: []string{"*"}}
 	case "false":
-		node = tql.Not{Term: tql.Pred{Field: "rel.mounted_in", Op: tql.OpEq, Values: []string{"*"}}}
+		// A laptop or a phone is never mounted: it is no candidate (ADR 0073).
+		node = tql.And{Terms: []tql.Node{
+			tql.Not{Term: tql.Pred{Field: "rel.mounted_in", Op: tql.OpEq, Values: []string{"*"}}},
+			tql.Not{Term: tql.Pred{Field: "role", Op: tql.OpEq, Values: place.EndUserRoles}},
+		}}
 	default:
 		return badRequest("mounted must be true or false, not %q", mounted)
 	}

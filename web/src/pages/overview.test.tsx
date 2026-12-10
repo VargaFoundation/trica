@@ -17,6 +17,8 @@ describe("the overview: the physical estate at a glance", () => {
     const devices = api.calls.find((c) => c.path === "/objects");
     expect(devices?.query.get("type")).toBe("device");
     expect(devices?.query.get("limit")).toBe("1000");
+    // End-user devices (laptops, phones...) are not racked equipment (ADR 0073).
+    expect(devices?.query.get("q")).toBe("-role:laptop,desktop,phone,tablet");
     expect(api.calls.find((c) => c.path === "/relations")?.query.get("type")).toBe("mounted_in,located_in");
   });
 

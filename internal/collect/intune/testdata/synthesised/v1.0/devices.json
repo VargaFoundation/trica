@@ -1,0 +1,35 @@
+{
+  "@odata.nextLink": "{{BASE}}/v1.0/devices?$skiptoken=p2&$top=2",
+  "value": [
+    {
+      "id": "22222222-0000-4000-8000-000000000001",
+      "deviceId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "displayName": "CONTOSO-LT-001",
+      "operatingSystem": "Windows",
+      "operatingSystemVersion": "10.0.26100.2314",
+      "manufacturer": "Dell Inc.",
+      "model": "Latitude 7440",
+      "isCompliant": true,
+      "isManaged": true,
+      "deviceOwnership": "Company",
+      "profileType": "RegisteredDevice",
+      "approximateLastSignInDateTime": "2026-12-09T07:10:00Z",
+      "registrationDateTime": "2026-03-02T08:10:00Z"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000002",
+      "deviceId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "displayName": "CONTOSO-MAC-002",
+      "operatingSystem": "MacMDM",
+      "operatingSystemVersion": "15.1.1",
+      "manufacturer": "Apple",
+      "model": "MacBook Pro (14-inch, 2023)",
+      "isCompliant": true,
+      "isManaged": true,
+      "deviceOwnership": "Company",
+      "profileType": "RegisteredDevice",
+      "approximateLastSignInDateTime": "2026-12-08T17:50:00Z",
+      "registrationDateTime": "2026-04-11T09:55:00Z"
+    }
+  ]
+}

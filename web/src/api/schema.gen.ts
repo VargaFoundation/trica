@@ -1273,6 +1273,12 @@ export interface components {
              */
             bmc_version?: string;
             /**
+             * Compliance
+             * @description Compliance state of an end-user device against its management policies (Intune).
+             * @enum {string}
+             */
+            compliance?: "compliant" | "noncompliant" | "in_grace_period" | "config_manager" | "conflict" | "error" | "unknown";
+            /**
              * CPUs
              * @description Number of CPU sockets populated.
              */
@@ -1282,6 +1288,22 @@ export interface components {
              * @description Free text.
              */
             description?: string;
+            /**
+             * Encrypted
+             * @description Whether the storage of an end-user device is encrypted, as its management service reports.
+             */
+            encrypted?: boolean;
+            /**
+             * Enrolled
+             * Format: date-time
+             * @description When an end-user device was enrolled or registered.
+             */
+            enrolled_at?: string;
+            /**
+             * Entra device ID
+             * @description Microsoft Entra device id (device.deviceId, managedDevice.azureADDeviceId): what an Intune record and its Entra device have in common.
+             */
+            entra_device_id?: string;
             /**
              * Firmware
              * @description The running firmware components reported by the BMC, one record each, sorted by name: name, version, released (YYYY-MM-DD, from the inventory or the version string, absent when unknown), software_id, location, updateable. Backup images are left out.
@@ -1309,10 +1331,21 @@ export interface components {
              */
             inlet_temp_c?: number;
             /**
+             * Intune device ID
+             * @description Id of the managed device in Microsoft Intune (managedDevice.id).
+             */
+            intune_device_id?: string;
+            /**
              * Kernel
              * @description Kernel version (Linux hosts).
              */
             kernel?: string;
+            /**
+             * Last check-in
+             * Format: date-time
+             * @description When an end-user device last reported to its management service.
+             */
+            last_check_in?: string;
             /**
              * Lifecycle
              * @description Declared lifecycle state.
@@ -1361,6 +1394,11 @@ export interface components {
              * @description Linux /etc/machine-id. Weak: a cloned image shares it until it is regenerated.
              */
             machine_id?: string;
+            /**
+             * Management
+             * @description The service that manages an end-user device: intune, or entra when it is only registered in Microsoft Entra ID.
+             */
+            management?: string;
             /**
              * Memory
              * @description Installed memory.
@@ -1411,6 +1449,12 @@ export interface components {
              * @description Last exhaust (rear) temperature reading.
              */
             outlet_temp_c?: number;
+            /**
+             * Ownership
+             * @description Whether an end-user device belongs to the company or to the person.
+             * @enum {string}
+             */
+            ownership?: "company" | "personal" | "unknown";
             /**
              * Part number
              * @description Manufacturer part number.
@@ -1480,10 +1524,10 @@ export interface components {
             provisioning_zone?: string;
             /**
              * Role
-             * @description Function of the device: a wireless access point, an access control hub or reader and a camera are roles of their own.
+             * @description Function of the device: a wireless access point, an access control hub or reader and a camera are roles of their own. A laptop, desktop, phone or tablet is an end-user device: it stands in no rack and is not expected to be placed (ADR 0073).
              * @enum {string}
              */
-            role?: "server" | "switch" | "router" | "firewall" | "storage" | "pdu" | "ups" | "patch_panel" | "sensor" | "nas" | "kvm" | "other" | "access_point" | "access_control" | "camera";
+            role?: "server" | "switch" | "router" | "firewall" | "storage" | "pdu" | "ups" | "patch_panel" | "sensor" | "nas" | "kvm" | "other" | "access_point" | "access_control" | "camera" | "laptop" | "desktop" | "phone" | "tablet";
             /**
              * Serial number
              * @description Chassis serial number, the primary identity.

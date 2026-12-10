@@ -1,0 +1,42 @@
+{
+  "value": [
+    {
+      "id": "11111111-0000-4000-8000-000000000005",
+      "deviceName": "Bob Galaxy Tab",
+      "userPrincipalName": "bob.durand@contoso.example",
+      "emailAddress": "bob.durand@contoso.example",
+      "userDisplayName": "Bob Durand",
+      "operatingSystem": "Android",
+      "osVersion": "14",
+      "manufacturer": "samsung",
+      "model": "SM-X710",
+      "serialNumber": "RZ8T00000AB",
+      "azureADDeviceId": "aaaaaaaa-0000-4000-8000-000000000005",
+      "complianceState": "configManager",
+      "managedDeviceOwnerType": "company",
+      "enrolledDateTime": "2026-01-15T14:00:00Z",
+      "lastSyncDateTime": "2026-12-01T09:00:00Z",
+      "isEncrypted": true,
+      "physicalMemoryInBytes": 0
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000006",
+      "deviceName": "CONTOSO-LT-006",
+      "userPrincipalName": "",
+      "emailAddress": "",
+      "userDisplayName": "",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.26100.2314",
+      "manufacturer": "Dell Inc.",
+      "model": "Latitude 7440",
+      "serialNumber": "Default string",
+      "azureADDeviceId": "aaaaaaaa-0000-4000-8000-000000000006",
+      "complianceState": "unknown",
+      "managedDeviceOwnerType": "company",
+      "enrolledDateTime": "0001-01-01T00:00:00Z",
+      "lastSyncDateTime": "0001-01-01T00:00:00Z",
+      "isEncrypted": null,
+      "physicalMemoryInBytes": 0
+    }
+  ]
+}

@@ -33,9 +33,20 @@ const ROLES: Record<string, { icon: IconName; family: Family }> = {
   access_point: { icon: "router", family: "network" },
   access_control: { icon: "firewall", family: "security" },
   camera: { icon: "device", family: "security" },
+  laptop: { icon: "device", family: "other" },
+  desktop: { icon: "device", family: "other" },
+  phone: { icon: "device", family: "other" },
+  tablet: { icon: "device", family: "other" },
   other: { icon: "device", family: "other" },
 };
 export const KNOWN_ROLES = Object.keys(ROLES);
+
+/**
+ * The roles of end-user devices (ADR 0073): they stand in no rack and are not
+ * expected to be placed, so the fleet of racked equipment leaves them out. The
+ * same list is place.EndUserRoles in Go.
+ */
+export const END_USER_ROLES = ["laptop", "desktop", "phone", "tablet"] as const;
 
 /** The built-in types of the schema (internal/schema/builtin.yaml). */
 const TYPES: Record<string, { icon: IconName; family: Family }> = {

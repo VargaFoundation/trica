@@ -106,7 +106,7 @@ types:
       machine_id: {kind: string, identity: weak, search: true, label: {en: Machine ID, fr: Identifiant machine}, description: "Linux /etc/machine-id. Weak: a cloned image shares it until it is regenerated."}
       asset_tag: {kind: string, identity: strong, search: true, label: {en: Asset tag, fr: Étiquette d'inventaire}, description: "Asset tag."}
       base_mac: {kind: mac, identity: strong, search: true, label: {en: Base MAC, fr: MAC de base}, description: "Chassis base MAC address (LLDP chassis ID on switches)."}
-      role: {kind: enum, values: [server, switch, router, firewall, storage, pdu, ups, patch_panel, sensor, nas, kvm, other, access_point, access_control, camera], search: true, label: {en: Role, fr: Rôle}, description: "Function of the device: a wireless access point, an access control hub or reader and a camera are roles of their own."}
+      role: {kind: enum, values: [server, switch, router, firewall, storage, pdu, ups, patch_panel, sensor, nas, kvm, other, access_point, access_control, camera, laptop, desktop, phone, tablet], search: true, label: {en: Role, fr: Rôle}, description: "Function of the device: a wireless access point, an access control hub or reader and a camera are roles of their own. A laptop, desktop, phone or tablet is an end-user device: it stands in no rack and is not expected to be placed (ADR 0073)."}
       vendor: {kind: string, search: true, label: {en: Vendor, fr: Constructeur}, description: "Manufacturer."}
       model: {kind: string, search: true, label: {en: Model, fr: Modèle}, description: "Model as reported by the device."}
       part_number: {kind: string, search: true, label: {en: Part number, fr: Référence}, description: "Manufacturer part number."}
@@ -138,6 +138,14 @@ types:
       logical_cpus: {kind: int, label: {en: Logical CPUs, fr: Processeurs logiques}, description: "Logical processors (cores or threads) the OS sees. Not the socket count: that is cpu_count."}
       provisioning_owner: {kind: string, search: true, label: {en: Provisioning owner, fr: Propriétaire (provisioning)}, description: "User who has allocated or deployed the machine in the provisioning tool (MAAS owner); empty when nobody holds it."}
       provisioning_zone: {kind: string, search: true, label: {en: Provisioning zone, fr: Zone (provisioning)}, description: "Availability zone of the machine in the provisioning tool (MAAS zone)."}
+      intune_device_id: {kind: string, identity: strong, search: true, label: {en: Intune device ID, fr: ID d'appareil Intune}, description: "Id of the managed device in Microsoft Intune (managedDevice.id)."}
+      entra_device_id: {kind: string, identity: strong, search: true, label: {en: Entra device ID, fr: ID d'appareil Entra}, description: "Microsoft Entra device id (device.deviceId, managedDevice.azureADDeviceId): what an Intune record and its Entra device have in common."}
+      compliance: {kind: enum, values: [compliant, noncompliant, in_grace_period, config_manager, conflict, error, unknown], search: true, label: {en: Compliance, fr: Conformité}, description: "Compliance state of an end-user device against its management policies (Intune)."}
+      ownership: {kind: enum, values: [company, personal, unknown], search: true, label: {en: Ownership, fr: Propriété}, description: "Whether an end-user device belongs to the company or to the person."}
+      last_check_in: {kind: time, label: {en: Last check-in, fr: Dernière synchronisation}, description: "When an end-user device last reported to its management service."}
+      enrolled_at: {kind: time, label: {en: Enrolled, fr: Enrôlement}, description: "When an end-user device was enrolled or registered."}
+      encrypted: {kind: bool, search: true, label: {en: Encrypted, fr: Chiffré}, description: "Whether the storage of an end-user device is encrypted, as its management service reports."}
+      management: {kind: string, search: true, label: {en: Management, fr: Gestion}, description: "The service that manages an end-user device: intune, or entra when it is only registered in Microsoft Entra ID."}
       provisioning_pool: {kind: string, search: true, label: {en: Provisioning pool, fr: Pool (provisioning)}, description: "Resource pool of the machine in the provisioning tool (MAAS resource pool)."}
       provisioning_tags: {kind: list, search: true, label: {en: Provisioning tags, fr: Étiquettes (provisioning)}, description: "Tags set on the machine in the provisioning tool (MAAS tag_names)."}
       provisioning_kernel: {kind: string, label: {en: Provisioning kernel, fr: Noyau (provisioning)}, description: "Kernel flavour requested for deployment (MAAS hwe_kernel, e.g. ga-22.04). Not the running kernel version: that is kernel."}
@@ -732,6 +740,12 @@ relations:
     description: "Where a device that is in no rack stands (an access point in a room, a desktop NAS in a building). Declared by people; one place per source, a new one replaces the old. A device mounted in a rack is where its rack is, whatever this says."
     from: [device]
     to: [site, building, room]
+  used_by:
+    label: {en: is used by, fr: est utilisé par}
+    inverse: {en: uses, fr: utilise}
+    description: The primary user of an end-user device (a laptop, desktop, phone or tablet). No impact propagates along it.
+    from: [device]
+    to: [person]
   instance_of:
     label: {en: is a, fr: est un}
     inverse: {en: has instances, fr: a pour instances}

@@ -1,0 +1,44 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#deviceManagement/managedDevices(id,deviceName)",
+  "@odata.nextLink": "{{BASE}}/v1.0/deviceManagement/managedDevices?$skiptoken=p2&$top=2",
+  "value": [
+    {
+      "id": "11111111-0000-4000-8000-000000000001",
+      "deviceName": "CONTOSO-LT-001",
+      "userPrincipalName": "Alice.Martin@contoso.example",
+      "emailAddress": "Alice.Martin@Contoso.example",
+      "userDisplayName": "Alice Martin",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.26100.2314",
+      "manufacturer": "Dell Inc.",
+      "model": "Latitude 7440",
+      "serialNumber": "CTSOLT0001",
+      "azureADDeviceId": "aaaaaaaa-0000-4000-8000-000000000001",
+      "complianceState": "compliant",
+      "managedDeviceOwnerType": "company",
+      "enrolledDateTime": "2026-03-02T08:15:00Z",
+      "lastSyncDateTime": "2026-12-09T07:30:00Z",
+      "isEncrypted": true,
+      "physicalMemoryInBytes": 17179869184
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000002",
+      "deviceName": "CONTOSO-MAC-002",
+      "userPrincipalName": "bob.durand@contoso.example",
+      "emailAddress": "",
+      "userDisplayName": "Bob Durand",
+      "operatingSystem": "macOS",
+      "osVersion": "15.1.1",
+      "manufacturer": "Apple",
+      "model": "MacBook Pro (14-inch, 2023)",
+      "serialNumber": "CTSOMAC002",
+      "azureADDeviceId": "aaaaaaaa-0000-4000-8000-000000000002",
+      "complianceState": "inGracePeriod",
+      "managedDeviceOwnerType": "company",
+      "enrolledDateTime": "2026-04-11T10:00:00Z",
+      "lastSyncDateTime": "2026-12-08T18:02:00Z",
+      "isEncrypted": true,
+      "physicalMemoryInBytes": 0
+    }
+  ]
+}

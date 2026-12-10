@@ -187,7 +187,14 @@ func newIndex(snap *graph.Snapshot) *Index {
 	}
 	for _, id := range ids {
 		if n := snap.Nodes[id]; n.Type == "device" && n.Status != graph.StatusAbsent {
-			ix.path[id] = ix.placeDevice(n)
+			p := ix.placeDevice(n)
+			// An end-user device nobody placed is not "unplaced": it was never
+			// meant to stand anywhere on the map (ADR 0073). One a person put in
+			// a room still shows there.
+			if role, _ := n.Attrs["role"].(string); len(p) > 0 && p[0] == UnplacedID && place.IsEndUserRole(role) {
+				continue
+			}
+			ix.path[id] = p
 		}
 	}
 	ix.collectLinks(ids)
