@@ -70,5 +70,12 @@ Mimics RHEL 9.4 (kernel 5.14) as a QEMU/KVM guest with 2 vCPUs, one virtio disk.
   `netlink_linux_test.go`.
 - `fakeRunner` (in `helpers_test.go`) serves `exec/` and, like the real
   `ExecRunner`, refuses any command line outside the allow-list.
+- **No symbolic link is committed.** Argo CD deploys `charts/trica` straight from this
+  repository and refuses a repository holding a link that is absolute or leaves it, and
+  `/proc/<pid>/fd/<n> -> socket:[inode]` or `/etc/systemd/system/*.wants/* -> /lib/...` are
+  such links. Each root lists its links in `root/.symlinks`, one `path<TAB>target` per line
+  (path relative to the root); `fixtureRoot` and `copyTree` (in `helpers_test.go`) copy the
+  root into `t.TempDir()` and recreate them. Tests never read `testdata/<host>/root`
+  directly. `internal/docscheck` fails if a link comes back.
 - Tests that need a variation copy the tree into `t.TempDir()` and edit it
   (`copyTree`); the fixtures themselves are never modified.

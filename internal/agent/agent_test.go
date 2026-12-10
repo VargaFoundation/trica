@@ -167,7 +167,7 @@ func TestCollectLogsAreJSONWithSourceAndCollector(t *testing.T) {
 
 func TestNewDefaults(t *testing.T) {
 	t.Run("a fake root runs no command and asks no netlink", func(t *testing.T) {
-		a, err := New(Config{Root: "testdata/debian12/root", Logger: quietLogger()})
+		a, err := New(Config{Root: fixtureRoot(t, "debian12"), Logger: quietLogger()})
 		if err != nil {
 			t.Fatal(err)
 		}
