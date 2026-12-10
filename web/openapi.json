@@ -918,6 +918,25 @@
               "fr": "Firmware BMC"
             }
           },
+          "compliance": {
+            "description": "Compliance state of an end-user device against its management policies (Intune).",
+            "enum": [
+              "compliant",
+              "noncompliant",
+              "in_grace_period",
+              "config_manager",
+              "conflict",
+              "error",
+              "unknown"
+            ],
+            "title": "Compliance",
+            "type": "string",
+            "x-trica-kind": "enum",
+            "x-trica-label": {
+              "en": "Compliance",
+              "fr": "Conformité"
+            }
+          },
           "cpu_count": {
             "description": "Number of CPU sockets populated.",
             "title": "CPUs",
@@ -936,6 +955,37 @@
             "x-trica-label": {
               "en": "Description",
               "fr": "Description"
+            }
+          },
+          "encrypted": {
+            "description": "Whether the storage of an end-user device is encrypted, as its management service reports.",
+            "title": "Encrypted",
+            "type": "boolean",
+            "x-trica-kind": "bool",
+            "x-trica-label": {
+              "en": "Encrypted",
+              "fr": "Chiffré"
+            }
+          },
+          "enrolled_at": {
+            "description": "When an end-user device was enrolled or registered.",
+            "format": "date-time",
+            "title": "Enrolled",
+            "type": "string",
+            "x-trica-kind": "time",
+            "x-trica-label": {
+              "en": "Enrolled",
+              "fr": "Enrôlement"
+            }
+          },
+          "entra_device_id": {
+            "description": "Microsoft Entra device id (device.deviceId, managedDevice.azureADDeviceId): what an Intune record and its Entra device have in common.",
+            "title": "Entra device ID",
+            "type": "string",
+            "x-trica-kind": "string",
+            "x-trica-label": {
+              "en": "Entra device ID",
+              "fr": "ID d'appareil Entra"
             }
           },
           "firmware": {
@@ -997,6 +1047,16 @@
             },
             "x-trica-unit": "°C"
           },
+          "intune_device_id": {
+            "description": "Id of the managed device in Microsoft Intune (managedDevice.id).",
+            "title": "Intune device ID",
+            "type": "string",
+            "x-trica-kind": "string",
+            "x-trica-label": {
+              "en": "Intune device ID",
+              "fr": "ID d'appareil Intune"
+            }
+          },
           "kernel": {
             "description": "Kernel version (Linux hosts).",
             "title": "Kernel",
@@ -1005,6 +1065,17 @@
             "x-trica-label": {
               "en": "Kernel",
               "fr": "Noyau"
+            }
+          },
+          "last_check_in": {
+            "description": "When an end-user device last reported to its management service.",
+            "format": "date-time",
+            "title": "Last check-in",
+            "type": "string",
+            "x-trica-kind": "time",
+            "x-trica-label": {
+              "en": "Last check-in",
+              "fr": "Dernière synchronisation"
             }
           },
           "lifecycle": {
@@ -1111,6 +1182,16 @@
               "fr": "Identifiant machine"
             }
           },
+          "management": {
+            "description": "The service that manages an end-user device: intune, or entra when it is only registered in Microsoft Entra ID.",
+            "title": "Management",
+            "type": "string",
+            "x-trica-kind": "string",
+            "x-trica-label": {
+              "en": "Management",
+              "fr": "Gestion"
+            }
+          },
           "memory_bytes": {
             "description": "Installed memory.",
             "title": "Memory",
@@ -1212,6 +1293,21 @@
               "fr": "Température de sortie"
             },
             "x-trica-unit": "°C"
+          },
+          "ownership": {
+            "description": "Whether an end-user device belongs to the company or to the person.",
+            "enum": [
+              "company",
+              "personal",
+              "unknown"
+            ],
+            "title": "Ownership",
+            "type": "string",
+            "x-trica-kind": "enum",
+            "x-trica-label": {
+              "en": "Ownership",
+              "fr": "Propriété"
+            }
           },
           "part_number": {
             "description": "Manufacturer part number.",
@@ -1357,7 +1453,7 @@
             }
           },
           "role": {
-            "description": "Function of the device: a wireless access point, an access control hub or reader and a camera are roles of their own.",
+            "description": "Function of the device: a wireless access point, an access control hub or reader and a camera are roles of their own. A laptop, desktop, phone or tablet is an end-user device: it stands in no rack and is not expected to be placed (ADR 0073).",
             "enum": [
               "server",
               "switch",
@@ -1373,7 +1469,11 @@
               "other",
               "access_point",
               "access_control",
-              "camera"
+              "camera",
+              "laptop",
+              "desktop",
+              "phone",
+              "tablet"
             ],
             "title": "Role",
             "type": "string",

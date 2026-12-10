@@ -59,3 +59,19 @@ func TestObjectsMountedFilter(t *testing.T) {
 	// A caller limited to a site is refused as without the filter.
 	wantStatus(t, e.get("/api/v1/objects?type=device&mounted=false", tokSiteParis), 403)
 }
+
+// An end-user device (laptop, desktop, phone, tablet) is never a candidate
+// for a rack, so the rack page does not offer it (ADR 0073).
+func TestObjectsMountedFalseLeavesEndUserDevicesOut(t *testing.T) {
+	e := newEnv(t, reconcile.Policy{})
+	e.mountedFixture()
+	b := sdk.NewBatch("intune:test", sdk.ScopePartial)
+	for _, role := range []string{"laptop", "desktop", "phone", "tablet"} {
+		b.Object(role, "device").Identify("name", "eu-"+role).Set("role", role)
+	}
+	b.Object("nrole", "device").Identify("name", "no-role-01")
+	e.apply(b)
+	sameNames(t, "mounted=false", names(t, e.page("/api/v1/objects?type=device&mounted=false", tokReader)), "no-role-01", "old-01", "spare-01")
+	// They are found without the filter, with their role.
+	sameNames(t, "role search", names(t, e.page("/api/v1/objects?type=device&q=role:laptop,phone", tokReader)), "eu-laptop", "eu-phone")
+}

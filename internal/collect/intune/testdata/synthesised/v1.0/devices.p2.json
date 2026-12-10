@@ -1,0 +1,34 @@
+{
+  "value": [
+    {
+      "id": "22222222-0000-4000-8000-000000000007",
+      "deviceId": "aaaaaaaa-0000-4000-8000-000000000007",
+      "displayName": "DESKTOP-BYOD07",
+      "operatingSystem": "Windows",
+      "operatingSystemVersion": "10.0.22631.4460",
+      "manufacturer": "LENOVO",
+      "model": "ThinkPad T14",
+      "isCompliant": null,
+      "isManaged": false,
+      "deviceOwnership": "Personal",
+      "profileType": "RegisteredDevice",
+      "approximateLastSignInDateTime": "2026-11-30T10:00:00Z",
+      "registrationDateTime": "2026-09-01T10:00:00Z"
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000008",
+      "deviceId": "aaaaaaaa-0000-4000-8000-000000000008",
+      "displayName": "Meeting room printer",
+      "operatingSystem": "Linux",
+      "operatingSystemVersion": "1",
+      "manufacturer": "",
+      "model": "",
+      "isCompliant": false,
+      "isManaged": false,
+      "deviceOwnership": "",
+      "profileType": "Printer",
+      "approximateLastSignInDateTime": null,
+      "registrationDateTime": "2026-09-01T10:00:00Z"
+    }
+  ]
+}

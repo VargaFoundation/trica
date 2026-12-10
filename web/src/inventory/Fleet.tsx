@@ -9,7 +9,7 @@ import { useI18n, type MessageKey } from "../i18n";
 import { useDurationWords } from "../components/Quantity";
 import { formatQuantity } from "./format";
 import { HEALTH_TONE, HEALTHS, healthOf, num, SEVERITY, type Health } from "./health";
-import type { Kind } from "./kind";
+import { END_USER_ROLES, type Kind } from "./kind";
 
 /** The most devices one page draws; the API's own page limit. */
 export const FLEET_LIMIT = 1000;
@@ -252,7 +252,7 @@ export function Fleet({ defaultGroup = "rack", headingLevel = 2 }: { defaultGrou
   const [onlyProblems, setOnlyProblems] = useState(false);
   const devices = useQuery({
     queryKey: ["fleet", "devices"],
-    queryFn: ({ signal }) => api.objects({ type: "device", limit: FLEET_LIMIT }, signal),
+    queryFn: ({ signal }) => api.objects({ type: "device", q: `-role:${END_USER_ROLES.join(",")}`, limit: FLEET_LIMIT }, signal),
     refetchInterval: 60_000,
   });
   const mounts = useQuery({

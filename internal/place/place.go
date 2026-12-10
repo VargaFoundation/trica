@@ -25,6 +25,23 @@ const (
 	LocatedIn = "located_in"
 )
 
+// EndUserRoles are the device roles of the equipment people carry or sit at
+// (ADR 0073). Such a device stands in no rack and no room the inventory knows:
+// every list of devices that still need a place (the topology map's
+// "Unplaced", the rack page's devices to mount, the fleet of racked
+// equipment) leaves them out. web/src/inventory/kind.ts states the same list.
+var EndUserRoles = []string{"laptop", "desktop", "phone", "tablet"}
+
+// IsEndUserRole reports whether role is one of EndUserRoles.
+func IsEndUserRole(role string) bool {
+	for _, r := range EndUserRoles {
+		if r == role {
+			return true
+		}
+	}
+	return false
+}
+
 // MaxDepth bounds the walk, whatever the data holds.
 const MaxDepth = 32
 

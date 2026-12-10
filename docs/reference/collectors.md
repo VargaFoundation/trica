@@ -15,7 +15,7 @@ a pasted secret stops the start instead of collecting nothing.
 
 | Key | Meaning |
 |---|---|
-| `kind` | The collector module: `arista`, `catalog`, `kubemetrics`, `kubernetes`, `maas`, `mikrotik`, `pfsense`, `redfish`, `synology` or `unifi` today. `GET /api/v1/collectors` (or the Collectors page) is the authoritative list of what this build knows. |
+| `kind` | The collector module: `arista`, `catalog`, `intune`, `kubemetrics`, `kubernetes`, `maas`, `mikrotik`, `pfsense`, `redfish`, `synology` or `unifi` today. `GET /api/v1/collectors` (or the Collectors page) is the authoritative list of what this build knows. |
 | `name` | Identifies the target. The batch source is `<kind>:<name>`, which is also the key of the health board and of the logs. |
 | `address` | Where to connect; the form depends on the collector (examples below). |
 | `username` | Account name, for the collectors that use one. |
@@ -64,6 +64,15 @@ targets:
     password: env:SRV_01_BMC_PASSWORD
     options:
       log_days: 7
+
+  - kind: intune               # laptops, desktops, phones and tablets, from Intune (and Entra ID) through Microsoft Graph
+    name: contoso
+    password: file:/var/run/secrets/collect/contoso/client-secret   # the app registration's client secret
+    interval: 1h
+    options:
+      tenant_id: 00000000-0000-0000-0000-000000000000
+      client_id: 00000000-0000-0000-0000-000000000000
+      entra_devices: false
 
   - kind: synology             # a Synology NAS (DSM 7), Web API over HTTPS
     name: nas-a1
@@ -157,6 +166,27 @@ DSM answers these APIs only to an account of the `administrators` group: create 
 without 2-step verification, used only by trica
 ([ADR 0064](../adr/0064-synology-dsm-collector.md), [the module's README](../../internal/collect/synology/README.md)).
 Recorded from one DS1821+ (DSM 7.4.1), never run against DSM 6.
+
+An `intune` target reads the equipment of the company's people from one Microsoft tenant, through
+Microsoft Graph v1.0: a `device` per Intune managed device (role `laptop`, `desktop`, `phone` or
+`tablet`; model, operating system, `compliance`, `ownership`, `encrypted`, `last_check_in`) and the
+`person` who uses it (`used_by`, by lower-cased e-mail, the same person the catalog declares). With
+`options.entra_devices: true` it also reads the devices registered in Entra ID: a managed device is
+one object whichever view reports it (the Entra device id), and the devices Intune does not manage
+appear with `management: entra`. A serial number that is a firmware placeholder (`Default string`,
+`To Be Filled By O.E.M.`, zeros) is never an identity, so two laptops are never merged. It is read-only:
+one `POST` to the token endpoint (OAuth 2.0 client credentials), then `GET` only.
+In Entra admin center, register an application (single tenant), create a client secret (the target's
+`password`, a reference), add the Microsoft Graph **Application** permissions
+`DeviceManagementManagedDevices.Read.All` and, with `entra_devices`, `Device.Read.All`, and **grant
+admin consent**; an Intune licence must be active. Without consent the run fails and its health message
+names the missing permission. The server needs egress to `login.microsoftonline.com:443` and
+`graph.microsoft.com:443` (`HTTPS_PROXY` is honoured; for a NetworkPolicy use an FQDN-aware policy or
+allow 443 to the Internet; the chart needs no change). Set `interval` to an hour or more: `last_check_in`
+changes at every device synchronisation. Laptops, desktops, phones and tablets are not rack equipment:
+they are not listed as unplaced on the topology map, as rack candidates or in the fleet board
+([ADR 0073](../adr/0073-end-user-devices-from-intune.md), [the module's README](../../internal/collect/intune/README.md)).
+Synthesised fixtures only, never run against a real tenant.
 
 A `kubemetrics` target reads one Kubernetes cluster through its kube-state-metrics series, for a
 cluster trica has no Kubernetes API access to (dev and prod are otherwise known only through

@@ -23,6 +23,8 @@ describe("what an object is", () => {
     ["access_point", "router", "network"],
     ["access_control", "firewall", "security"],
     ["camera", "device", "security"],
+    ["laptop", "device", "other"],
+    ["phone", "device", "other"],
   ])("a device with role %s is drawn as %s, in the %s family", (role, icon, family) => {
     expect(kindOf(dev(role))).toEqual({ key: role, role, icon, family });
   });

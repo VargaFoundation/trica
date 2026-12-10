@@ -1,0 +1,43 @@
+{
+  "@odata.nextLink": "{{BASE}}/v1.0/deviceManagement/managedDevices?$skiptoken=p3&$top=2",
+  "value": [
+    {
+      "id": "11111111-0000-4000-8000-000000000003",
+      "deviceName": "CONTOSO-DT-003",
+      "userPrincipalName": "carol.petit@contoso.example",
+      "emailAddress": "carol.petit@contoso.example",
+      "userDisplayName": "Carol Petit",
+      "operatingSystem": "Windows",
+      "osVersion": "10.0.22631.4460",
+      "manufacturer": "Dell Inc.",
+      "model": "OptiPlex 7010 SFF",
+      "serialNumber": "To Be Filled By O.E.M.",
+      "azureADDeviceId": "aaaaaaaa-0000-4000-8000-000000000003",
+      "complianceState": "noncompliant",
+      "managedDeviceOwnerType": "company",
+      "enrolledDateTime": "2025-11-20T09:00:00Z",
+      "lastSyncDateTime": "2026-12-09T06:00:00Z",
+      "isEncrypted": false,
+      "physicalMemoryInBytes": 0
+    },
+    {
+      "id": "11111111-0000-4000-8000-000000000004",
+      "deviceName": "Alice iPhone",
+      "userPrincipalName": "alice.martin@contoso.example",
+      "emailAddress": "alice.martin@contoso.example",
+      "userDisplayName": "Alice Martin",
+      "operatingSystem": "iOS",
+      "osVersion": "18.1.1",
+      "manufacturer": "Apple",
+      "model": "iPhone 15",
+      "serialNumber": "CTSOIPH004",
+      "azureADDeviceId": "00000000-0000-0000-0000-000000000000",
+      "complianceState": "compliant",
+      "managedDeviceOwnerType": "personal",
+      "enrolledDateTime": "2026-06-01T12:00:00Z",
+      "lastSyncDateTime": "2026-12-09T05:45:00Z",
+      "isEncrypted": true,
+      "physicalMemoryInBytes": 0
+    }
+  ]
+}
