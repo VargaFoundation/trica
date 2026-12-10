@@ -1,0 +1,7 @@
+etc/systemd/system/multi-user.target.wants/crond.service	/usr/lib/systemd/system/crond.service
+etc/systemd/system/multi-user.target.wants/firewalld.service	/usr/lib/systemd/system/firewalld.service
+etc/systemd/system/multi-user.target.wants/rsyslog.service	/usr/lib/systemd/system/rsyslog.service
+etc/systemd/system/multi-user.target.wants/sshd.service	/usr/lib/systemd/system/sshd.service
+proc/620/fd/3	socket:[20003]
+proc/700/fd/3	socket:[20001]
+proc/700/fd/4	socket:[20002]

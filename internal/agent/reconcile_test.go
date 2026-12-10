@@ -29,8 +29,6 @@ func newTestEngine(t *testing.T) (*reconcile.Engine, *testClock) {
 	return &reconcile.Engine{Store: testdb.New(t), Schema: func() *schema.Registry { return reg }, Now: c.now}, c
 }
 
-func fixtureRoot(host string) string { return filepath.Join("testdata", host, "root") }
-
 // collectRoot runs the agent over a tree (a fixture host, or an edited copy
 // of one) with the recorded command output of that fixture host.
 func collectRoot(t *testing.T, root, host string, c *testClock) *sdk.Batch {
@@ -73,7 +71,7 @@ func TestEngineAcceptsTheAgentBatch(t *testing.T) {
 	for _, host := range fakeRoots {
 		t.Run(host, func(t *testing.T) {
 			e, c := newTestEngine(t)
-			b := collectRoot(t, fixtureRoot(host), host, c)
+			b := collectRoot(t, fixtureRoot(t, host), host, c)
 			res := applyBatch(t, e, b)
 			if w := notLLDP(res.Warnings); len(w) != 0 {
 				// An attribute the schema does not know is dropped with a warning: each one is a gap between the agent and the schema.
@@ -93,12 +91,12 @@ func TestSecondRunChangesNothing(t *testing.T) {
 	for _, host := range fakeRoots {
 		t.Run(host, func(t *testing.T) {
 			e, c := newTestEngine(t)
-			first := applyBatch(t, e, collectRoot(t, fixtureRoot(host), host, c))
+			first := applyBatch(t, e, collectRoot(t, fixtureRoot(t, host), host, c))
 			if first.Created == 0 {
 				t.Fatal("nothing created on the first run")
 			}
 			c.t = c.t.Add(5 * time.Minute)
-			second := applyBatch(t, e, collectRoot(t, fixtureRoot(host), host, c))
+			second := applyBatch(t, e, collectRoot(t, fixtureRoot(t, host), host, c))
 			if second.Created != 0 || second.ValuesChanged != 0 || second.RelationsOpened != 0 || second.RelationsClosed != 0 ||
 				len(second.Changes) != 0 || len(second.Touched) != 0 {
 				t.Fatalf("an unchanged host changed the inventory: %+v", second)
@@ -114,7 +112,7 @@ func TestSecondRunChangesNothing(t *testing.T) {
 func editedRoot(t *testing.T, rel, old, repl string) string {
 	t.Helper()
 	dst := t.TempDir()
-	copyTree(t, fixtureRoot("debian12"), dst)
+	copyTree(t, filepath.Join("testdata", "debian12", "root"), dst)
 	p := filepath.Join(dst, rel)
 	b, err := os.ReadFile(p)
 	if err != nil {
@@ -131,7 +129,7 @@ func editedRoot(t *testing.T, rel, old, repl string) string {
 
 func TestUpgradedPackageIsANewSoftwareAndTheOldRunsIsClosed(t *testing.T) {
 	e, c := newTestEngine(t)
-	applyBatch(t, e, collectRoot(t, fixtureRoot("debian12"), "debian12", c))
+	applyBatch(t, e, collectRoot(t, fixtureRoot(t, "debian12"), "debian12", c))
 
 	// The software key carries the version (see docs/reference/agent.md): an
 	// upgrade is a new software object the host runs, and the old version stops
@@ -175,7 +173,7 @@ func TestUpgradedPackageIsANewSoftwareAndTheOldRunsIsClosed(t *testing.T) {
 
 func TestKernelChangeIsOneValueChange(t *testing.T) {
 	e, c := newTestEngine(t)
-	applyBatch(t, e, collectRoot(t, fixtureRoot("debian12"), "debian12", c))
+	applyBatch(t, e, collectRoot(t, fixtureRoot(t, "debian12"), "debian12", c))
 
 	c.t = c.t.Add(24 * time.Hour)
 	rebooted := editedRoot(t, "proc/sys/kernel/osrelease", "6.1.0-28-amd64", "6.1.0-29-amd64")
@@ -190,7 +188,7 @@ func TestBrokenProbeWithdrawsNothing(t *testing.T) {
 	// absent. The agent flags the run not OK, so the engine keeps what the
 	// previous run claimed instead of closing what this one could not renew.
 	e, c := newTestEngine(t)
-	applyBatch(t, e, collectRoot(t, fixtureRoot("debian12"), "debian12", c))
+	applyBatch(t, e, collectRoot(t, fixtureRoot(t, "debian12"), "debian12", c))
 
 	c.t = c.t.Add(5 * time.Minute)
 	a, err := New(Config{FS: panicFS{FS: openRoot(t, "debian12"), on: "/proc/net/tcp"}, Runner: newFakeRunner("debian12"), Now: c.now, Logger: quietLogger()})

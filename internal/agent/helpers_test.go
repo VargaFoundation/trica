@@ -78,7 +78,7 @@ var fakeRoots = []string{"debian12", "rhel9"}
 
 func openRoot(t testing.TB, name string) *RootFS {
 	t.Helper()
-	r, err := NewRootFS(filepath.Join("testdata", name, "root"))
+	r, err := NewRootFS(fixtureRoot(t, name))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -139,8 +139,14 @@ func (d denyFS) ReadDir(name string) ([]fs.DirEntry, error) {
 	return d.FS.ReadDir(name)
 }
 
-// copyTree copies a fixture root into a temporary directory so a test can edit it.
-// Symbolic links are copied as links.
+// symlinkManifest names, in each fixture root, the symbolic links the tree stands for: one
+// "path<TAB>target" per line, the path relative to the root. The links are not committed
+// (Argo CD refuses a Helm source whose repository holds a link leaving it, and /proc/<pid>/fd
+// entries or absolute /lib/systemd targets always do); copyTree recreates them.
+const symlinkManifest = ".symlinks"
+
+// copyTree copies a fixture root into a directory so a test can read or edit it, and
+// recreates the symbolic links listed in the root's symlinkManifest.
 func copyTree(t testing.TB, from, to string) {
 	t.Helper()
 	err := filepath.WalkDir(from, func(p string, e fs.DirEntry, err error) error {
@@ -152,12 +158,8 @@ func copyTree(t testing.TB, from, to string) {
 		switch {
 		case e.IsDir():
 			return os.MkdirAll(dst, 0o755)
-		case e.Type()&fs.ModeSymlink != 0:
-			target, err := os.Readlink(p)
-			if err != nil {
-				return err
-			}
-			return os.Symlink(target, dst)
+		case rel == symlinkManifest:
+			return nil
 		default:
 			b, err := os.ReadFile(p)
 			if err != nil {
@@ -169,4 +171,33 @@ func copyTree(t testing.TB, from, to string) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	b, err := os.ReadFile(filepath.Join(from, symlinkManifest))
+	if err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			return
+		}
+		t.Fatal(err)
+	}
+	for i, line := range strings.Split(strings.TrimRight(string(b), "\n"), "\n") {
+		path, target, ok := strings.Cut(line, "\t")
+		if !ok || path == "" || target == "" {
+			t.Fatalf("%s line %d: want path<TAB>target, got %q", symlinkManifest, i+1, line)
+		}
+		dst := filepath.Join(to, path)
+		if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(target, dst); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+// fixtureRoot materialises the root of a fixture host (links included) in a temporary
+// directory and returns it. Tests read this copy, never testdata/<host>/root itself.
+func fixtureRoot(t testing.TB, host string) string {
+	t.Helper()
+	dst := t.TempDir()
+	copyTree(t, filepath.Join("testdata", host, "root"), dst)
+	return dst
 }
