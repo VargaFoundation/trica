@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // addresses reports the same private address seen by two sources, each in the

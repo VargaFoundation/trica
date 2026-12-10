@@ -4,9 +4,9 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The schema has no "secret" kind and no sensitivity flag: credentials are

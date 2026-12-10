@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func collectOne(t testing.TB, a *Agent) *sdk.Batch {

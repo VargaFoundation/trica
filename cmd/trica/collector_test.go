@@ -13,12 +13,12 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/VargaFoundation/trica/internal/collect/arista"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/internal/transport"
-	"github.com/VargaFoundation/trica/internal/wiring"
+	"github.com/graalsystems/trica/internal/collect/arista"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/transport"
+	"github.com/graalsystems/trica/internal/wiring"
 )
 
 const collectorPatience = 30 * time.Second

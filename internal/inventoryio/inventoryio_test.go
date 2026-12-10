@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/inventoryio"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/inventoryio"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // overlay adds a secret-looking attribute: the registry has no sensitive

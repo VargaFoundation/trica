@@ -10,7 +10,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/devicetypes"
 )
 
 // Every layout of the library lies over a drawing of the same face, has its

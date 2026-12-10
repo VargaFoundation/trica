@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/collecttest"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/collecttest"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // recordedNow is a moment 10 000 s after the recorded console booted, so that

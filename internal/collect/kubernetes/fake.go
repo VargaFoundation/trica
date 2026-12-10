@@ -26,7 +26,7 @@ import (
 	"k8s.io/client-go/kubernetes/scheme"
 	clienttesting "k8s.io/client-go/testing"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 //go:embed testdata

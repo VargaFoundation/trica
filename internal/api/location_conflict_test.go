@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/place"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/place"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func (e *env) placeAs(source, device, room string) {

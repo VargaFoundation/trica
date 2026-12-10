@@ -6,7 +6,7 @@
 trica is an infrastructure inventory and visualisation platform (CMDB/DCIM): a historised graph
 of everything from the site to the application, where every value carries its source, its
 confidence and its history, fed by automatic discovery and queryable through an MCP server.
-Varga Foundation, Apache-2.0. Plan and status: `docs/plan/`. Structural decisions: `docs/adr/`.
+GRAAL.SYSTEMS SAS, Apache-2.0. Plan and status: `docs/plan/`. Structural decisions: `docs/adr/`.
 The collector contract is `pkg/sdk`: it is public, and a breaking change needs an ADR.
 
 ## Language

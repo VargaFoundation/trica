@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/pki"
 )
 
 // issuer returns an issue function for Registry.enrol that signs a fresh CSR

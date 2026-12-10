@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // declared loads a site, a room and a rack, and a device mounted in the rack, the way a declaration file import does.

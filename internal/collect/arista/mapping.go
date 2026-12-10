@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // ifaceInfo is what the interface commands say about one interface, merged.

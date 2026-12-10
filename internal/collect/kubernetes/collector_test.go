@@ -13,9 +13,9 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/collecttest"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/collecttest"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // canary is the value of the Secret in the fixture: it must never appear in

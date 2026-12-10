@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/pki"
 )
 
 // provisionMismatch writes an identity file whose key belongs to a, whose

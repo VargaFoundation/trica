@@ -11,8 +11,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // Proposal is a batch waiting for human approval.

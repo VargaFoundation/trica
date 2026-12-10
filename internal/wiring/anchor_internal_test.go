@@ -10,8 +10,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/VargaFoundation/trica/internal/audit"
-	"github.com/VargaFoundation/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/audit"
+	"github.com/graalsystems/trica/internal/testdb"
 )
 
 func gathered(t *testing.T, reg *prometheus.Registry, name string) float64 {

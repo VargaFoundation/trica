@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/catalog"
-	"github.com/VargaFoundation/trica/internal/collect/collecttest"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/catalog"
+	"github.com/graalsystems/trica/internal/collect/collecttest"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // fileTarget writes the fixtures into a temporary file and returns a target

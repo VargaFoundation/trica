@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect/collecttest"
-	"github.com/VargaFoundation/trica/internal/collect/hostagent"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect/collecttest"
+	"github.com/graalsystems/trica/internal/collect/hostagent"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func batchOf(t testing.TB, root string) *sdk.Batch {

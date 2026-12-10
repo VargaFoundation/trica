@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // build turns a snapshot into objects and relations of b. It returns the

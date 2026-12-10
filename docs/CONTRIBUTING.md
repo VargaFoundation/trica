@@ -3,7 +3,7 @@
 ## In five minutes
 
 ```bash
-git clone https://github.com/VargaFoundation/trica && cd trica
+git clone https://github.com/graalsystems/trica && cd trica
 make tools     # the pinned golangci-lint
 make db        # PostgreSQL for the integration tests; export the URL it prints
 make ci        # what blocks a PR

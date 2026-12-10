@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/VargaFoundation/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/schema"
 )
 
 // ErrUnknownObject is returned when a query names an object the snapshot does

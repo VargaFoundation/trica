@@ -3,7 +3,7 @@ package theme_test
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 func TestBuiltinsAreValid(t *testing.T) {

@@ -14,8 +14,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // Evidence and level of a deduced cable, as stored on the cabled_to relation.

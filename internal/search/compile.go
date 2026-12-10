@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/place"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/tql"
+	"github.com/graalsystems/trica/internal/place"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/tql"
 )
 
 // Columns of objects a query can name directly; anything else is an attribute.

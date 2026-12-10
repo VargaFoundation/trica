@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/wiring"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/wiring"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The topology map reads the shared graph, which the MCP server used to be

@@ -22,7 +22,7 @@ restricted NetworkPolicy, collectors, transport). Where the image comes from is 
 | `database.urlKey` | `database-url` | Key of that Secret. |
 | `config` | see `values.yaml` | Server configuration ([reference](../../docs/reference/configuration.md)); `http.addr` and `database.url_file` are set by the chart. |
 | `schemaOverlays` | `{}` | Custom schema files, one key per file, mounted under `/etc/trica/schema/`. |
-| `image.repository` / `tag` / `digest` | `ghcr.io/vargafoundation/trica` / appVersion / `""` | A digest takes precedence over the tag. |
+| `image.repository` / `tag` / `digest` | `ghcr.io/graalsystems/trica` / appVersion / `""` | A digest takes precedence over the tag. |
 | `replicaCount` | `1` | Migrations and the sweep are safe with several replicas (ADR 0014). |
 | `service.type` / `port` | `ClusterIP` / `8080` | |
 | `ingress.enabled` | `false` | An Ingress for the HTTP port (UI, API, MCP); needs `ingress.hosts`. With the default NetworkPolicy, add the ingress controller's namespace to `networkPolicy.ingressFrom`. |
@@ -59,7 +59,7 @@ restricted NetworkPolicy, collectors, transport). Where the image comes from is 
 | `backup.schedule` | `17 2 * * *` | Cron schedule. |
 | `backup.existingClaim` | `""` (required when enabled) | PersistentVolumeClaim receiving the archives. |
 | `backup.subPath` | `""` | Subdirectory of the claim. |
-| `backup.image.repository` / `tag` | `ghcr.io/vargafoundation/trica-ops` / appVersion | The `ops` image (`docker build --target ops .`): the server binary plus `pg_dump` 17. Build it with that command when you cannot pull it. |
+| `backup.image.repository` / `tag` | `ghcr.io/graalsystems/trica-ops` / appVersion | The `ops` image (`docker build --target ops .`): the server binary plus `pg_dump` 17. Build it with that command when you cannot pull it. |
 
 ## First token
 

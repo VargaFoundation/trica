@@ -5,11 +5,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The snapshot holds what exists (ADR 0011, amendment of 2026-12-08): an

@@ -9,8 +9,8 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/VargaFoundation/trica/internal/audit"
-	"github.com/VargaFoundation/trica/internal/server"
+	"github.com/graalsystems/trica/internal/audit"
+	"github.com/graalsystems/trica/internal/server"
 )
 
 // anchorMetrics publish the head of the audit chain (ADR 0034). The metrics

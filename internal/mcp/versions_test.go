@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/mcp"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/mcp"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func TestVersionCompliance(t *testing.T) {

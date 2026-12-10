@@ -4,8 +4,8 @@ description: Infrastructure inventory and visualisation platform (CMDB/DCIM) wit
 type: application
 version: 0.1.32
 appVersion: "0.1.32"
-home: https://github.com/VargaFoundation/trica
+home: https://github.com/graalsystems/trica
 sources:
-  - https://github.com/VargaFoundation/trica
+  - https://github.com/graalsystems/trica
 license: Apache-2.0
 keywords: [cmdb, dcim, inventory, mcp]

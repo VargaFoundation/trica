@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/web"
+	"github.com/graalsystems/trica/internal/web"
 )
 
 func serveWith(t *testing.T, cfg web.Config, target string) *http.Response {

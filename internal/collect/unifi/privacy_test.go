@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/runner"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/runner"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // What the recorded answers carry that must never reach the inventory: the

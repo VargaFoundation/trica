@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/reconcile"
 )
 
 var proposeMCP = reconcile.Policy{Propose: []string{"mcp:*"}}

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/internal/wiring"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/wiring"
 )
 
 // A started server serves the embedded images, and the operator's

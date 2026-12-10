@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The Network Integration API of a console (options.api: network, ADR 0060).

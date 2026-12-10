@@ -27,9 +27,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/backup"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/backup"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // version is set at build time with -ldflags "-X main.version=…".

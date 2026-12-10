@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/search"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/tql"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/search"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/tql"
 )
 
 const descForecast = `Which objects will cross a threshold within a horizon, by linear trend: "the SSDs that will reach 80 % wear within six months" is ` +

@@ -3,7 +3,7 @@ package api
 import (
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // placementDefaultLimit is the page size of the two placement reads: they feed

@@ -5,10 +5,10 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // world builds snapshots with readable ids: an object's id is its name.

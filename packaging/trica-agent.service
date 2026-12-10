@@ -24,7 +24,7 @@
 #   systemctl list-units goes through the system D-Bus socket, also open to all.
 [Unit]
 Description=trica host inventory agent
-Documentation=https://github.com/VargaFoundation/trica
+Documentation=https://github.com/graalsystems/trica
 After=network-online.target
 Wants=network-online.target
 

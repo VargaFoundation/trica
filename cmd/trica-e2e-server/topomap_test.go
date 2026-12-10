@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/topomap"
+	"github.com/graalsystems/trica/internal/topomap"
 )
 
 // The browser test of the device uplink (web/e2e/topology-map.spec.ts) counts

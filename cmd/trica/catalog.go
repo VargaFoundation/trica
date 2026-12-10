@@ -6,7 +6,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/collect/catalog"
+	"github.com/graalsystems/trica/internal/collect/catalog"
 )
 
 // runCatalog is `trica catalog check <file|dir>`: the checks a catalog target

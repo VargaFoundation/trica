@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/audit"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/audit"
 )
 
 // Auditor makes the hash-chained audit log an api.Auditor: the API and the MCP

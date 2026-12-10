@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/live"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/live"
 )
 
 // The errors View answers with; the API maps them to 400, 404 and 403.

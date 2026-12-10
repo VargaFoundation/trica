@@ -13,7 +13,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 const okManifest = `{"schema":1,"name":"acme","version":"1.0.0"}`

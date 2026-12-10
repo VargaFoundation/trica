@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/place"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/place"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func (w *world) conflict(device string) (place.Conflict, bool) {

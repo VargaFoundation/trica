@@ -5,9 +5,9 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // requirePresent refuses an object that is absent. The dependency graph holds

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 // runTheme is `trica theme check <zip|dir>`: it runs the checks the server

@@ -12,8 +12,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/testdb"
 )
 
 // fakeJWT builds a three-part compact token at test time, so no token-shaped literal sits in

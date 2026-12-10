@@ -41,4 +41,4 @@ formatters:
   enable: [gofmt, goimports]
   settings:
     goimports:
-      local-prefixes: [github.com/VargaFoundation/trica]
+      local-prefixes: [github.com/graalsystems/trica]

@@ -9,7 +9,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 // file is the targets file: a list of collect.Target. Credentials in it are

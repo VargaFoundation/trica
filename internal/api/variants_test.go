@@ -9,10 +9,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // libIndex is an api.DeviceTypeLibrary over a devicetypes index.

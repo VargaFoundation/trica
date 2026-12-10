@@ -8,11 +8,11 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // acmeOptions are the options of the test module "acme".
@@ -202,7 +202,7 @@ func TestCollectorCatalogue(t *testing.T) {
 	if strings.Join(names, ",") != "token_file:secret_reference,vlan_domain:string,skip:list,api_key:string,fabrics:mapinteger" {
 		t.Fatalf("options: %v", names)
 	}
-	if acme.DocsURL != "https://github.com/VargaFoundation/trica/blob/main/internal/collect/README.md" {
+	if acme.DocsURL != "https://github.com/graalsystems/trica/blob/main/internal/collect/README.md" {
 		t.Fatalf("docs_url (version test is not a release): %s", acme.DocsURL)
 	}
 	// What no module claims is shown apart: the fixtures' arista collector and

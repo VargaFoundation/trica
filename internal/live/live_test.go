@@ -18,8 +18,8 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // fakeInv is an inventory in memory. Everything is invented.

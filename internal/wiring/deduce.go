@@ -6,8 +6,8 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/VargaFoundation/trica/internal/deduce"
-	"github.com/VargaFoundation/trica/internal/server"
+	"github.com/graalsystems/trica/internal/deduce"
+	"github.com/graalsystems/trica/internal/server"
 )
 
 // deduceLockKey is the advisory lock that makes the deducer a singleton across

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/web"
+	"github.com/graalsystems/trica/internal/web"
 )
 
 // These tests run against the real build (make web-embed, then

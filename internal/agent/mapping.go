@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // SourcePrefix starts the source name of every batch the agent emits:

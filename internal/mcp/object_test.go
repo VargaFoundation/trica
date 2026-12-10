@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // setPower records a new observed power draw of a switch, at the clock's time.

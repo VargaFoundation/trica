@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 func writeTheme(t *testing.T, dir, name string) {

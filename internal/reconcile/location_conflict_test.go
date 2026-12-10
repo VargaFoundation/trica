@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/place"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/place"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // twoSites loads sites X (rooms x1 and x2, a rack) and Y (a room and a rack), an access

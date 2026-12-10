@@ -8,7 +8,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/VargaFoundation/trica/internal/web"
+	"github.com/graalsystems/trica/internal/web"
 )
 
 const (

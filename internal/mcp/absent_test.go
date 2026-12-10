@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The dependency graph holds what exists (ADR 0011, amendment of 2026-12-08).

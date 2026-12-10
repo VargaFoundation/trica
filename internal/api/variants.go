@@ -3,8 +3,8 @@ package api
 import (
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // DeviceTypeLibrary is the device-type library as the API asks it which

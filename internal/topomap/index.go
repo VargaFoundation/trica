@@ -7,8 +7,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/place"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/place"
 )
 
 // maxDepth bounds every walk up the parents, like the rights query does.

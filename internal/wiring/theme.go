@@ -7,10 +7,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/theme"
-	"github.com/VargaFoundation/trica/internal/web"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/web"
 )
 
 // themeService builds the theme service once (ADR 0054). It always exists: the

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/mcp"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/mcp"
 )
 
 // GraphAdapter makes a *graph.Cache an mcp.GraphQuerier (issue #29): the two

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/pki"
 )
 
 // A failed renewal is retried well before the certificate expires, not after

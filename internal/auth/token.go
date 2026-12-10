@@ -15,8 +15,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // TokenPrefix identifies a trica API token, so a leaked one is recognisable by secret

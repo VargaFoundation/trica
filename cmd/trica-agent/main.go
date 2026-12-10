@@ -25,10 +25,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/agent"
-	"github.com/VargaFoundation/trica/internal/agent/update"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/agent"
+	"github.com/graalsystems/trica/internal/agent/update"
+	"github.com/graalsystems/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // version is set at build time: -ldflags "-X main.version=1.2.3".

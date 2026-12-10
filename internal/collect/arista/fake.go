@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 // The fake's responses are embedded; testdata/README.md says where they come

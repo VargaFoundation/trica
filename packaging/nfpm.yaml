@@ -8,12 +8,12 @@ platform: linux
 version: ${VERSION}
 section: admin
 priority: optional
-maintainer: Varga Foundation <noreply@vargafoundation.invalid>
+maintainer: GRAAL.SYSTEMS SAS <security@graal.systems>
 description: |
   trica host inventory agent.
   Reads the Linux host it runs on (identity, OS, network, packages, services,
   disks) and reports it as an inventory batch. Read-only, runs unprivileged.
-homepage: https://github.com/VargaFoundation/trica
+homepage: https://github.com/graalsystems/trica
 license: Apache-2.0
 
 contents:

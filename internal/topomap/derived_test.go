@@ -3,7 +3,7 @@ package topomap
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/live"
+	"github.com/graalsystems/trica/internal/live"
 )
 
 // tunnelLab is lab() with a WireGuard tunnel on fw-a toward peer.

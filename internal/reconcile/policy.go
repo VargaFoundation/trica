@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // PriorityRule orders sources for the attributes it matches. Attribute is a

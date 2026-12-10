@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/topomap"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/topomap"
 )
 
 // The map is served by the real topomap package over a graph built from the

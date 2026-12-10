@@ -1,8 +1,8 @@
 package main
 
 import (
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/wiring"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/wiring"
 )
 
 // components lists what the server mounts besides health and metrics: the

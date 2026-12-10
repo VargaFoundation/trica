@@ -9,7 +9,7 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/auth"
 	gosdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/VargaFoundation/trica/internal/api"
+	"github.com/graalsystems/trica/internal/api"
 )
 
 // Prefix is where the server is conventionally mounted.

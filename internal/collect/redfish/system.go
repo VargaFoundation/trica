@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // system sets what the ComputerSystem resource says about the server.

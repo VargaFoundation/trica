@@ -1,8 +1,8 @@
 package api
 
 import (
-	"github.com/VargaFoundation/trica/internal/airflow"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/airflow"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // AirflowCheck says whether a mounted device takes its air in from the cold

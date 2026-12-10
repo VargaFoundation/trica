@@ -19,12 +19,12 @@ import (
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"go.yaml.in/yaml/v3"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	_ "github.com/VargaFoundation/trica/internal/collect/all" // every collector registers itself in an init function
-	"github.com/VargaFoundation/trica/internal/collect/runner"
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	_ "github.com/graalsystems/trica/internal/collect/all" // every collector registers itself in an init function
+	"github.com/graalsystems/trica/internal/collect/runner"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // collectorConfig is the configuration of `trica collector`, a collector that

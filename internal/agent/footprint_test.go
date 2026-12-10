@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The agent's budget is under 50 MB resident and under 1 % of one core. These

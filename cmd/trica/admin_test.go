@@ -16,15 +16,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/auth"
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/internal/transport"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
-	"github.com/VargaFoundation/trica/internal/wiring"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/transport"
+	"github.com/graalsystems/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/internal/wiring"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // adminEnv is a migrated database, a configuration file with a custom RBAC

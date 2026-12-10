@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // callSpec is one concrete request for an operation of the API.

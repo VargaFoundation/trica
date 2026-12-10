@@ -5,8 +5,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/testdb"
 )
 
 func TestMigrationsAreReversible(t *testing.T) {

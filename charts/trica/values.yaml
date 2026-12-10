@@ -1,7 +1,7 @@
 # Default values for trica. Every key is documented in charts/trica/README.md.
 
 image:
-  repository: ghcr.io/vargafoundation/trica
+  repository: ghcr.io/graalsystems/trica
   # Defaults to the chart's appVersion.
   tag: ""
   # Set to pin by digest (sha256:...); takes precedence over tag.
@@ -234,7 +234,7 @@ backup:
   schedule: "17 2 * * *"
   # The ops image carries pg_dump 17 (docker build --target ops).
   image:
-    repository: ghcr.io/vargafoundation/trica-ops
+    repository: ghcr.io/graalsystems/trica-ops
     tag: ""
   # An existing PersistentVolumeClaim receiving the archives. For an
   # S3-compatible target, use a claim backed by an S3 CSI driver or copy the

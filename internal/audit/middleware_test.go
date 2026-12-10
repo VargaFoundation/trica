@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/auth"
 )
 
 type rig struct {

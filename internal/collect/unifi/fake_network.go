@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 // Fixture sets of the Network Integration API. Both are SYNTHESISED: nothing

@@ -3,8 +3,8 @@ package graph
 import (
 	"fmt"
 
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // world builds snapshots for tests with the built-in relation types, so that

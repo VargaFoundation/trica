@@ -1,4 +1,4 @@
-module github.com/VargaFoundation/trica
+module github.com/graalsystems/trica
 
 go 1.26.9
 

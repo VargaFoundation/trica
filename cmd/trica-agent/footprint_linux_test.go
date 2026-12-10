@@ -17,8 +17,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/transport/wire"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/transport/wire"
 )
 
 // The footprint the agent promises (ADR-0015, ADR-0022): under 50 MB resident

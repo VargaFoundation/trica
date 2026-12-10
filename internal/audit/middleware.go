@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/auth"
 )
 
 // RequestIDHeader carries the request id in and out.

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // TestUntaggedVIDs: options.untagged_vids reports a fabric's untagged VLAN

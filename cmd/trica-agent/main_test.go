@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // fixture is a recorded host tree of the agent package: the tests never look at the machine they run on.

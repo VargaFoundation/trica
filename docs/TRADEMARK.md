@@ -4,7 +4,7 @@ Apache-2.0 grants copyright and patent rights. It grants **no trademark rights**
 so explicitly. This page says what we do with that, because an unwritten policy is one that gets tested
 by the first person who disagrees with it.
 
-"trica" and the Varga Foundation name are the marks of the Varga Foundation.
+"trica" and the GRAAL.SYSTEMS SAS name are the marks of GRAAL.SYSTEMS SAS.
 
 ## What you may do, without asking anyone
 
@@ -22,7 +22,7 @@ by the first person who disagrees with it.
   mark's shape.
 - Presenting a **modified** build as trica. Fork freely, but a fork that behaves differently
   under the same name makes our bug reports and our security advisories wrong.
-- Using the mark in a way that suggests the Varga Foundation **endorses**, certifies or supports
+- Using the mark in a way that suggests GRAAL.SYSTEMS SAS **endorses**, certifies or supports
   you.
 
 ## Status of the mark

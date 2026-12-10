@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 // namedArchive is a valid archive that differs from another by its name.

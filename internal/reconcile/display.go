@@ -9,7 +9,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/schema"
 )
 
 // displayBatch is how many objects one recompute transaction rewrites.

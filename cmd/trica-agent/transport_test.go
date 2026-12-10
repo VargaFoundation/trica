@@ -17,11 +17,11 @@ import (
 	"github.com/prometheus/common/expfmt"
 	"github.com/prometheus/common/model"
 
-	"github.com/VargaFoundation/trica/internal/agent/update"
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/internal/transport"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/agent/update"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/transport"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // recorder is the server's sink: what reached the engine's door, in order.

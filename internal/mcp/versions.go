@@ -10,10 +10,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/search"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/tql"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/search"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/tql"
 )
 
 const descCompliance = `Compare the versions an attribute holds (os_version by default; also bios_version, bmc_version) with a reference, for every object of a type. ` +

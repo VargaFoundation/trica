@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/mcp"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/mcp"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // reading is one observation of a disk: how long before "now" it was made, the

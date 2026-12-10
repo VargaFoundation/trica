@@ -8,8 +8,8 @@
 package hostagent
 
 import (
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/schema"
 )
 
 // Kind is the source prefix of the agent ("agent:<hostname>").
@@ -19,7 +19,7 @@ const Kind = "agent"
 var Descriptor = collect.Descriptor{
 	Kind:       Kind,
 	Title:      "Linux host agent",
-	Vendors:    []string{"Varga Foundation"},
+	Vendors:    []string{"GRAAL.SYSTEMS SAS"},
 	Protocol:   "Local probes (/proc, /sys, package databases, netlink), sent to the server over mutual TLS",
 	Summary:    schema.Label{EN: "trica-agent, installed on a Linux host: CPUs, disks, network interfaces, services, listeners, packages and virtual machines.", FR: "trica-agent, installé sur un hôte Linux : CPU, disques, interfaces réseau, services, ports en écoute, paquets et machines virtuelles."},
 	Deployment: collect.DeploymentAgent,

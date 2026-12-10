@@ -9,11 +9,11 @@ import (
 	"net"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/transport"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/transport"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // runTransport serves the mutual-TLS ingestion endpoint of agents and

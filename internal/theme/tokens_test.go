@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 const tokensCSS = "../../web/src/styles/tokens.css"

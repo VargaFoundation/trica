@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/testdb"
 )
 
 func runCmd(t *testing.T, args ...string) (string, error) {

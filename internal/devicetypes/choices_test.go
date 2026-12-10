@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func slugs(cs []devicetypes.Candidate) []string {
