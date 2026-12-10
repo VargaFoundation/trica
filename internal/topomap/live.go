@@ -1,6 +1,6 @@
 package topomap
 
-import "github.com/VargaFoundation/trica/internal/live"
+import "github.com/graalsystems/trica/internal/live"
 
 // rates returns the traffic of one link as seen from its "a" end, in bits per
 // second: a to b, b to a. The a end's counters are used when it has any,

@@ -4,8 +4,8 @@ import (
 	"sort"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // mountedFixture adds, to the fixtures (sw-a1 and srv-01 are mounted by their

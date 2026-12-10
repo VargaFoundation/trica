@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // libraryFaces are the faces of an embedded model as the faces endpoint

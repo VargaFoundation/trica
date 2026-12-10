@@ -3,8 +3,8 @@ package api_test
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // withdraw_omitted would let one call retire everything a person declared on

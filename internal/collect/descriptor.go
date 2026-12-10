@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/schema"
 )
 
 // Deployment is where a module runs.

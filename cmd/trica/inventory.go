@@ -11,11 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/inventoryio"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/inventoryio"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func openStore(ctx context.Context, url string, getenv func(string) string) (*store.Store, error) {

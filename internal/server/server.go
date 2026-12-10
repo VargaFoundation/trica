@@ -16,9 +16,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // Deps is what a component receives: the shared store, engine and schema.

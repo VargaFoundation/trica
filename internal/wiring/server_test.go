@@ -18,18 +18,18 @@ import (
 
 	gosdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/VargaFoundation/trica/internal/audit"
-	"github.com/VargaFoundation/trica/internal/auth"
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/internal/mcp"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/internal/transport"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
-	"github.com/VargaFoundation/trica/internal/web"
-	"github.com/VargaFoundation/trica/internal/wiring"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/audit"
+	"github.com/graalsystems/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/mcp"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/internal/transport"
+	"github.com/graalsystems/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/internal/web"
+	"github.com/graalsystems/trica/internal/wiring"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 const patience = 15 * time.Second

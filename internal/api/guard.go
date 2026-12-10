@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/tql"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/tql"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // Guard gives another front end (the MCP server) the access rules the REST

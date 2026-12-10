@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/collect/runner"
+	"github.com/graalsystems/trica/internal/collect/runner"
 )
 
 func TestParseTargets(t *testing.T) {

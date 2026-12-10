@@ -13,8 +13,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The destinations of the recorded Applications, as the fixtures spell them.

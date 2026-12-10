@@ -94,7 +94,7 @@ describe("a collector module", () => {
     expect(tested).toHaveTextContent("Synthesised fixtures");
     expect(within(tested).getByRole("link", { name: "Documentation of the module" })).toHaveAttribute(
       "href",
-      "https://github.com/VargaFoundation/trica/blob/main/internal/collect/arista/README.md",
+      "https://github.com/graalsystems/trica/blob/main/internal/collect/arista/README.md",
     );
   });
 

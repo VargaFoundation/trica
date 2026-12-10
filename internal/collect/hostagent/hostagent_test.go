@@ -3,9 +3,9 @@ package hostagent_test
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/agent"
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/hostagent"
+	"github.com/graalsystems/trica/internal/agent"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/hostagent"
 )
 
 // The descriptor's kind is the prefix of the agent's sources and the collector

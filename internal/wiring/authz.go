@@ -16,8 +16,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/auth"
 )
 
 // Authorizer makes internal/auth an api.Authorizer: it authenticates the

@@ -35,7 +35,7 @@ jobs:
       matrix:
         platform: [amd64, arm64]
     env:
-      IMAGE: ghcr.io/vargafoundation/trica
+      IMAGE: ghcr.io/graalsystems/trica
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-buildx-action@v4
@@ -75,7 +75,7 @@ jobs:
       packages: write
       id-token: write # keyless cosign (GitHub OIDC)
     env:
-      IMAGE: ghcr.io/vargafoundation/trica
+      IMAGE: ghcr.io/graalsystems/trica
     steps:
       - uses: docker/setup-buildx-action@v4
       - uses: sigstore/cosign-installer@v3
@@ -145,7 +145,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           build-args: VERSION=${{ github.ref_name }}
           # The chart's backup.image.tag defaults to appVersion, without the v.
-          tags: ghcr.io/vargafoundation/trica-ops:${{ steps.v.outputs.version }}
+          tags: ghcr.io/graalsystems/trica-ops:${{ steps.v.outputs.version }}
           push: true
 
   chart:
@@ -167,7 +167,7 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           helm package charts/trica
           echo "$HELM_TOKEN" | helm registry login ghcr.io -u "$ACTOR" --password-stdin
-          helm push "trica-$version.tgz" oci://ghcr.io/vargafoundation/charts
+          helm push "trica-$version.tgz" oci://ghcr.io/graalsystems/charts
 
   binaries:
     needs: check

@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 const (

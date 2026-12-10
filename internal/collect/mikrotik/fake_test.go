@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 func TestLengthCodecRoundTrip(t *testing.T) {

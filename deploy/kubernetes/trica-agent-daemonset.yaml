@@ -99,7 +99,7 @@ spec:
         - operator: Exists
       containers:
         - name: trica-agent
-          image: ghcr.io/vargafoundation/trica-agent:0.0.0 # placeholder, see above
+          image: ghcr.io/graalsystems/trica-agent:0.0.0 # placeholder, see above
           args:
             - --interval=5m
             - --state-dir=/var/lib/trica-agent

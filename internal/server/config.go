@@ -15,9 +15,9 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/theme"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/theme"
 )
 
 // Config is the server configuration, read from a YAML file and overridden

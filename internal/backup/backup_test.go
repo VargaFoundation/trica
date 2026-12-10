@@ -16,12 +16,12 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/backup"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/testdb"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/backup"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/testdb"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // restoreBudget is the operator-facing promise: a restore of a realistic

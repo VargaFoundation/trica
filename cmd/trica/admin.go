@@ -12,12 +12,12 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/auth"
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/transport"
-	"github.com/VargaFoundation/trica/internal/wiring"
+	"github.com/graalsystems/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/transport"
+	"github.com/graalsystems/trica/internal/wiring"
 )
 
 // The administration commands mint the first credentials of a deployment:

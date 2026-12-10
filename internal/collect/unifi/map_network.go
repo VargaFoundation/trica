@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // netBuilder is the state of one api: network build.

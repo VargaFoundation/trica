@@ -3,10 +3,10 @@ package wiring
 import (
 	"context"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // liveInventory is the read the live overlay joins measurements to.

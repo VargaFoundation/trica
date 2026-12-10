@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 // Defaults of the live block.

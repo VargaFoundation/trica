@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/search"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/tql"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/search"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/tql"
 )
 
 // PageArgs are the pagination arguments of every list tool.

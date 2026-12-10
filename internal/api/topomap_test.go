@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/topomap"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/topomap"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func fp(v float64) *float64 { return &v }

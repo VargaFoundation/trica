@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/agent/update"
+	"github.com/graalsystems/trica/internal/agent/update"
 )
 
 // stage puts version on probation in a fresh state directory, as the updater does.

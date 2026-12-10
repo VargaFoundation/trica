@@ -21,7 +21,7 @@ at another version) is an install that fails at 3 a.m.
   digest, then one manifest list tagged `X.Y.Z`, `X.Y` and `sha-…`. Each carries an SBOM and
   `mode=max` provenance. The manifest list is scanned by Trivy (fixable CRITICAL fails the
   release) and signed with cosign keyless (GitHub OIDC), so no signing key exists to leak.
-- The chart is pushed to `oci://ghcr.io/vargafoundation/charts` only after the image is
+- The chart is pushed to `oci://ghcr.io/graalsystems/charts` only after the image is
   published, scanned and signed.
 - Static `trica` binaries (and every other `cmd/`) for both architectures, with `SHA256SUMS`
   signed by cosign keyless, and a changelog from git-cliff are attached to the GitHub release.

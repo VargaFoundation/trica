@@ -9,13 +9,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/internal/search"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/topomap"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/search"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/topomap"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // hOpenAPI serves the OpenAPI document, generated now.

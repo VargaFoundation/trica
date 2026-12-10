@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/mcp"
+	"github.com/graalsystems/trica/internal/mcp"
 )
 
 // impactOf builds a canned graph answer: the failure of sw-a1 takes down two

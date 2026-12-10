@@ -45,7 +45,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/web"
+	"github.com/graalsystems/trica/internal/web"
 )
 
 const (

@@ -30,7 +30,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // Errors an operator can act on.

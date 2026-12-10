@@ -11,9 +11,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/collect/arista"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/internal/wiring"
+	"github.com/graalsystems/trica/internal/collect/arista"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/internal/wiring"
 )
 
 // targetsYAML lists an Arista fake as a target; the password is a file

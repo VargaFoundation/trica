@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/internal/transport/uplink"
 )
 
 func TestMetricsTextAgeAndTimestamps(t *testing.T) {

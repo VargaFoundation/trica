@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // Link is the live state of one interface.

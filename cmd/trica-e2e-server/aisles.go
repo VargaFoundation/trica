@@ -5,7 +5,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/VargaFoundation/trica/internal/airflow"
+	"github.com/graalsystems/trica/internal/airflow"
 )
 
 // The aisles room (ADR 0049): room-b in paris-1, four racks around a cold

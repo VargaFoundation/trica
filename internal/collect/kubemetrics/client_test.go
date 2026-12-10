@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func TestFailedRuns(t *testing.T) {

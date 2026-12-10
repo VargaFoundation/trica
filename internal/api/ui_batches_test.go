@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/reconcile"
 )
 
 // The web UI declares the physical layout (rooms, racks, placements, devices

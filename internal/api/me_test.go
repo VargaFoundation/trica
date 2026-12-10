@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/reconcile"
 )
 
 // /me tells a UI what the caller holds, from the same Authorizer that gates

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/audit"
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/audit"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // auditEntries returns the rig's audit entries, oldest first.

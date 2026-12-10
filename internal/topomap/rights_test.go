@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/live"
+	"github.com/graalsystems/trica/internal/live"
 )
 
 func TestAllowFiltersNodesLinksAndPortals(t *testing.T) {

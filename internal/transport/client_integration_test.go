@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The client (internal/transport/uplink) against the real server: enrolment,

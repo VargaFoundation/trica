@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/tql"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/tql"
 )
 
 func TestVersionKey(t *testing.T) {

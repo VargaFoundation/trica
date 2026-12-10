@@ -17,7 +17,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // New returns a store on a new, migrated database dropped at test end.

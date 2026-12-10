@@ -3,7 +3,7 @@ package catalog
 import (
 	"strings"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // Build turns a validated catalog into the objects and relations of a batch.

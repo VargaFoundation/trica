@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 // FaceSpot is the place of one part on a face: a bay, a power supply, a

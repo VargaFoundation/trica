@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // smp builds a series from label pairs; the value is 1.

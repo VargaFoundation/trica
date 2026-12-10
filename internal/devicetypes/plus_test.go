@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/devicetypes"
 )
 
 func plusIndex() *devicetypes.Index {

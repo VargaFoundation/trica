@@ -8,7 +8,7 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/devicetypes"
 )
 
 var (

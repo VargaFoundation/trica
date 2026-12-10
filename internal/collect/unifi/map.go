@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // snapshot holds what one run read.

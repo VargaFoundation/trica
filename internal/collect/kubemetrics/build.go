@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 const (

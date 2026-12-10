@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/schema"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/schema"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // recorder is a testing.TB that keeps errors instead of failing.

@@ -515,14 +515,14 @@ export const collectorArista: CollectorModule = {
   tested: ["EOS 4.14.2F", "EOS 4.20.7M"],
   evidence: "synthesised",
   docs: "internal/collect/arista/README.md",
-  docs_url: "https://github.com/VargaFoundation/trica/blob/main/internal/collect/arista/README.md",
+  docs_url: "https://github.com/graalsystems/trica/blob/main/internal/collect/arista/README.md",
   counts: { instances: 3, ok: 1, failing: 1, pending: 1, stale: 0 },
 };
 
 export const collectorAgent: CollectorModule = {
   kind: "agent",
   title: "Linux host agent",
-  vendors: ["Varga Foundation"],
+  vendors: ["GRAAL.SYSTEMS SAS"],
   protocol: "Local probes, sent over mutual TLS",
   summary: { en: "trica-agent, installed on a Linux host.", fr: "trica-agent, installé sur un hôte Linux." },
   deployment: "agent",
@@ -532,7 +532,7 @@ export const collectorAgent: CollectorModule = {
   tested: ["Debian 12"],
   evidence: "synthesised",
   docs: "docs/reference/agent.md",
-  docs_url: "https://github.com/VargaFoundation/trica/blob/main/docs/reference/agent.md",
+  docs_url: "https://github.com/graalsystems/trica/blob/main/docs/reference/agent.md",
   counts: { instances: 1, ok: 1, failing: 0, pending: 0, stale: 0 },
 };
 
@@ -551,7 +551,7 @@ export const collectorUnifi: CollectorModule = {
   tested: ["UniFi Network 9.0"],
   evidence: "recorded",
   docs: "internal/collect/unifi/README.md",
-  docs_url: "https://github.com/VargaFoundation/trica/blob/main/internal/collect/unifi/README.md",
+  docs_url: "https://github.com/graalsystems/trica/blob/main/internal/collect/unifi/README.md",
   counts: { instances: 0, ok: 0, failing: 0, pending: 0, stale: 0 },
 };
 

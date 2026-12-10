@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // uplinksSnapshot is what the UI's topology model is tested against

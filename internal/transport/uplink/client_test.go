@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/transport/wire"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/transport/wire"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func TestBatchLargerThanTheSpoolIsDroppedAndReported(t *testing.T) {

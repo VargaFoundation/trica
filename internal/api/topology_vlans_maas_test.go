@@ -10,10 +10,10 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/collecttest"
-	"github.com/VargaFoundation/trica/internal/collect/maas"
-	"github.com/VargaFoundation/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/collecttest"
+	"github.com/graalsystems/trica/internal/collect/maas"
+	"github.com/graalsystems/trica/internal/reconcile"
 )
 
 // vlanMAAS runs the MAAS collector against its fake, as target "maas-1", with

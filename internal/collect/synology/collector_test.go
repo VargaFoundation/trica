@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func TestRecordedDevice(t *testing.T) {

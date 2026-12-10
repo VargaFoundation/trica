@@ -3,11 +3,11 @@ package api
 import (
 	"net/http"
 
-	"github.com/VargaFoundation/trica/internal/reconcile"
-	"github.com/VargaFoundation/trica/internal/search"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/topomap"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/search"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/topomap"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // route is one endpoint. The table of routes is the single source of the

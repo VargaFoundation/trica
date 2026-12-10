@@ -9,7 +9,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/agent/update"
+	"github.com/graalsystems/trica/internal/agent/update"
 )
 
 var version = "0.0.0"

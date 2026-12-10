@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // Object refs inside the batch.

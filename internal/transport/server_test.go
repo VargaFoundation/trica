@@ -22,10 +22,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
-	"github.com/VargaFoundation/trica/internal/transport/wire"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/internal/transport/wire"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func hexOf(b []byte) string { return hex.EncodeToString(b) }

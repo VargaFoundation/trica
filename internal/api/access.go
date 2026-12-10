@@ -5,9 +5,9 @@ import (
 	"errors"
 	"sort"
 
-	"github.com/VargaFoundation/trica/internal/place"
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/place"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // siteIDs returns, for each object id, the id of the site it is in (itself for

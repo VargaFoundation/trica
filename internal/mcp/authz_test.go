@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // Every call is authorized per object type and per site, as the REST API does.

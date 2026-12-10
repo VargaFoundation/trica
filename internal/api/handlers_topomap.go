@@ -4,9 +4,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/internal/topomap"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/internal/topomap"
 )
 
 // mapMaxStale bounds how far behind the last commit a map may be when the

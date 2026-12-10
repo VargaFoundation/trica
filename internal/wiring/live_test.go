@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/live"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/live"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // liveSwitch is a switch whose mgmt_ip is the one the lab series carry, with

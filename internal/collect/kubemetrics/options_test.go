@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 func TestOptionsValidation(t *testing.T) {

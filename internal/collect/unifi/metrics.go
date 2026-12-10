@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // modeFailoverOnly is the value of statistics.wanLoadBalancingMode under which

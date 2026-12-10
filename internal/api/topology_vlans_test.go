@@ -11,11 +11,11 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/collecttest"
-	"github.com/VargaFoundation/trica/internal/collect/mikrotik"
-	"github.com/VargaFoundation/trica/internal/collect/pfsense"
-	"github.com/VargaFoundation/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/collecttest"
+	"github.com/graalsystems/trica/internal/collect/mikrotik"
+	"github.com/graalsystems/trica/internal/collect/pfsense"
+	"github.com/graalsystems/trica/internal/reconcile"
 )
 
 // vlanFirewall runs the pfSense collector against its fake, as target

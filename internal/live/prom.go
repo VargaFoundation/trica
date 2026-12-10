@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 // maxResponse bounds one query answer: a vector of a few thousand series is

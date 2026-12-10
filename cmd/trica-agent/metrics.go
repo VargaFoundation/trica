@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/agent"
-	"github.com/VargaFoundation/trica/internal/transport/uplink"
+	"github.com/graalsystems/trica/internal/agent"
+	"github.com/graalsystems/trica/internal/transport/uplink"
 )
 
 // envMetricsFile stands for --metrics-file.

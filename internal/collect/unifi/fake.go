@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect"
 )
 
 // The fixtures are of two kinds, and testdata/README.md says which is which:

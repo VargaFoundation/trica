@@ -15,7 +15,7 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/VargaFoundation/trica/internal/pki"
+	"github.com/graalsystems/trica/internal/pki"
 )
 
 // ErrInvalidToken is returned for an enrolment token that is unknown, already

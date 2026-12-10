@@ -9,8 +9,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/VargaFoundation/trica/internal/store"
-	"github.com/VargaFoundation/trica/internal/tql"
+	"github.com/graalsystems/trica/internal/store"
+	"github.com/graalsystems/trica/internal/tql"
 )
 
 // DefaultLimit is the page size when neither the caller nor the query sets one.

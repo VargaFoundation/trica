@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"sync"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/devicetypes"
 )
 
 // The variant rack: r22 in lyon-1, four Dell PowerEdge R330 whose chassis

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/live"
+	"github.com/graalsystems/trica/internal/live"
 )
 
 func TestGlobalNodesCountsAndEdges(t *testing.T) {

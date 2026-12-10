@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/reconcile"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/reconcile"
 )
 
 // fakeThemes records what reached it and answers what the test says.

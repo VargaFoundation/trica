@@ -13,10 +13,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/arista"
-	"github.com/VargaFoundation/trica/internal/collect/runner"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/arista"
+	"github.com/graalsystems/trica/internal/collect/runner"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 var quiet = slog.New(slog.NewJSONHandler(io.Discard, nil))

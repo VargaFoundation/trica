@@ -21,18 +21,18 @@ func moduleAristaDoc() obj {
 			{"name": "token_file", "type": "secret_reference", "description": "A reference to a token."},
 		},
 		"tested": []string{"EOS 4.14.2F", "EOS 4.20.7M"}, "evidence": "synthesised",
-		"docs": "internal/collect/arista/README.md", "docs_url": "https://github.com/VargaFoundation/trica/blob/main/internal/collect/arista/README.md",
+		"docs": "internal/collect/arista/README.md", "docs_url": "https://github.com/graalsystems/trica/blob/main/internal/collect/arista/README.md",
 		"counts": obj{"instances": 2, "ok": 1, "failing": 1, "pending": 0, "stale": 0},
 	}
 }
 
 func moduleAgentDoc() obj {
 	return obj{
-		"kind": "agent", "title": "Linux host agent", "vendors": []string{"Varga Foundation"}, "protocol": "Local probes, sent over mutual TLS",
+		"kind": "agent", "title": "Linux host agent", "vendors": []string{"GRAAL.SYSTEMS SAS"}, "protocol": "Local probes, sent over mutual TLS",
 		"summary":    obj{"en": "trica-agent, installed on a Linux host.", "fr": "trica-agent, installé sur un hôte Linux."},
 		"deployment": "agent", "collects": []string{"device"}, "read_only": "Reads files and runs read-only commands on its own host.",
 		"options": []obj{}, "tested": []string{"Debian 12"}, "evidence": "synthesised",
-		"docs": "docs/reference/agent.md", "docs_url": "https://github.com/VargaFoundation/trica/blob/main/docs/reference/agent.md",
+		"docs": "docs/reference/agent.md", "docs_url": "https://github.com/graalsystems/trica/blob/main/docs/reference/agent.md",
 		"counts": obj{"instances": 1, "ok": 1, "failing": 0, "pending": 0, "stale": 0},
 	}
 }
@@ -45,7 +45,7 @@ func moduleUnifiDoc() obj {
 		"credentials": obj{"username": obj{"use": "unused"}, "secret": obj{"use": "required", "meaning": "API key"}},
 		"options":     []obj{{"name": "site", "type": "string", "default": "default", "description": "The UniFi site to read."}},
 		"tested":      []string{"UniFi Network 9.0"}, "evidence": "recorded",
-		"docs": "internal/collect/unifi/README.md", "docs_url": "https://github.com/VargaFoundation/trica/blob/main/internal/collect/unifi/README.md",
+		"docs": "internal/collect/unifi/README.md", "docs_url": "https://github.com/graalsystems/trica/blob/main/internal/collect/unifi/README.md",
 		"counts": obj{"instances": 0, "ok": 0, "failing": 0, "pending": 0, "stale": 0},
 	}
 }

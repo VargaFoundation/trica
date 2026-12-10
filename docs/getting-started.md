@@ -7,7 +7,7 @@ Two ways to run trica: Docker Compose on one machine, or the Helm chart on Kuber
 Needs Docker with the Compose plugin.
 
 ```bash
-git clone https://github.com/VargaFoundation/trica && cd trica/deploy/compose
+git clone https://github.com/graalsystems/trica && cd trica/deploy/compose
 cp .env.example .env
 $EDITOR .env                       # set TRICA_DB_PASSWORD
 docker compose up -d --build       # builds the image from this checkout
@@ -38,8 +38,8 @@ particular secret manager, policy engine, CNI or ingress controller.
 
 ### The image
 
-Release tags publish the image to `ghcr.io/vargafoundation/trica` and the chart to
-`oci://ghcr.io/vargafoundation/charts/trica` ([releasing](reference/releasing.md)); pull them
+Release tags publish the image to `ghcr.io/graalsystems/trica` and the chart to
+`oci://ghcr.io/graalsystems/charts/trica` ([releasing](reference/releasing.md)); pull them
 anonymously only if the packages are public, otherwise with credentials the organisation gives
 you. The image always builds from this repository alone, with no other input:
 

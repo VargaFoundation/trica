@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/devicetypes"
 )
 
 var update = flag.Bool("update", false, "rewrite docs/reference/devicetypes-catalogue.md from the embedded library")

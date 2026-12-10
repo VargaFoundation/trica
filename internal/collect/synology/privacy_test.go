@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/collect/runner"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/collect/runner"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The password and the session id never reach a log line, a health record, a

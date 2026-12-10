@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	"github.com/VargaFoundation/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/collect"
+	"github.com/graalsystems/trica/internal/schema"
 )
 
 // CollectorSource is the collector catalogue and the targets this server runs
@@ -205,7 +205,7 @@ func (s *Server) docsURL(docs string) string {
 	if semverRe.MatchString(s.version) && s.version != "0.0.0" {
 		ref = "v" + strings.TrimPrefix(s.version, "v")
 	}
-	return "https://github.com/VargaFoundation/trica/blob/" + ref + "/" + docs
+	return "https://github.com/graalsystems/trica/blob/" + ref + "/" + docs
 }
 
 var semverRe = regexp.MustCompile(`^v?\d+\.\d+\.\d+$`)

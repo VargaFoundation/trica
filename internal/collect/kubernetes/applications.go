@@ -4,7 +4,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // This file turns what the cluster says about its applications into the

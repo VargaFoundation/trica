@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/collect"
-	_ "github.com/VargaFoundation/trica/internal/collect/all"
-	"github.com/VargaFoundation/trica/internal/schema"
+	"github.com/graalsystems/trica/internal/collect"
+	_ "github.com/graalsystems/trica/internal/collect/all"
+	"github.com/graalsystems/trica/internal/schema"
 )
 
 // Importing the package is what makes every collector available to a runner.
@@ -79,7 +79,7 @@ func TestEveryModulePackageIsImported(t *testing.T) {
 			continue
 		}
 		found++
-		want := `"github.com/VargaFoundation/trica/internal/collect/` + e.Name() + `"`
+		want := `"github.com/graalsystems/trica/internal/collect/` + e.Name() + `"`
 		if !strings.Contains(string(src), want) {
 			t.Errorf("internal/collect/%s registers a module but all.go does not import it", e.Name())
 		}

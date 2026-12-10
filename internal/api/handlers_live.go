@@ -3,7 +3,7 @@ package api
 import (
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/live"
+	"github.com/graalsystems/trica/internal/live"
 )
 
 // LiveTopology is the live overlay of the topology (ADR 0041).

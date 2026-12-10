@@ -3,7 +3,7 @@ package topomap
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/live"
+	"github.com/graalsystems/trica/internal/live"
 )
 
 // uplinkedLab is lab() with three uplinked_to relations (ADR 0062): fw-p

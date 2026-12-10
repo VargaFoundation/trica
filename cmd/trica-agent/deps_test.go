@@ -19,16 +19,16 @@ func TestAgentDoesNotLinkTheServer(t *testing.T) {
 	}
 	forbidden := []string{
 		"github.com/jackc/pgx/",
-		"github.com/VargaFoundation/trica/internal/transport",
-		"github.com/VargaFoundation/trica/internal/store",
+		"github.com/graalsystems/trica/internal/transport",
+		"github.com/graalsystems/trica/internal/store",
 	}
 	linked := false
 	for _, pkg := range strings.Fields(string(out)) {
-		if pkg == "github.com/VargaFoundation/trica/internal/transport/uplink" {
+		if pkg == "github.com/graalsystems/trica/internal/transport/uplink" {
 			linked = true
 			continue
 		}
-		if pkg == "github.com/VargaFoundation/trica/internal/transport/wire" {
+		if pkg == "github.com/graalsystems/trica/internal/transport/wire" {
 			continue
 		}
 		for _, f := range forbidden {

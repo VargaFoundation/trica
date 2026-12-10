@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/devicetypes"
-	"github.com/VargaFoundation/trica/internal/server"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/devicetypes"
+	"github.com/graalsystems/trica/internal/server"
 )
 
 // library loads the device type library once: the embedded models and images

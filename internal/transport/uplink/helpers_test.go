@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/pki"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/internal/pki"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // The client is tested here against servers the tests script (fakeServer)

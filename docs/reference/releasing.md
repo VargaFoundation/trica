@@ -4,6 +4,10 @@ A `vX.Y.Z` tag publishes a release; nothing else does ([ADR 0016](../adr/0016-re
 
 ## Steps
 
+Release 0.1.33 is the first one published under `ghcr.io/graalsystems/*` and signed by the
+`graalsystems/trica` workflow ([ADR 0072](../adr/0072-graal-systems-ownership.md)). Earlier
+versions (up to 0.1.32) live only at the previous registry path and are not republished.
+
 1. In a PR, set `version` and `appVersion` in `charts/trica/Chart.yaml` to `X.Y.Z`. Merge it.
 2. Tag the merge commit and push the tag:
 
@@ -17,9 +21,9 @@ A `vX.Y.Z` tag publishes a release; nothing else does ([ADR 0016](../adr/0016-re
 
    | Artifact | Where |
    |---|---|
-   | Image (amd64 + arm64, SBOM, provenance, cosign signature) | `ghcr.io/vargafoundation/trica:X.Y.Z`, `:X.Y`, `:sha-…` |
-   | Ops image (backup CronJob, amd64 + arm64) | `ghcr.io/vargafoundation/trica-ops:X.Y.Z` |
-   | Helm chart | `oci://ghcr.io/vargafoundation/charts/trica --version X.Y.Z` |
+   | Image (amd64 + arm64, SBOM, provenance, cosign signature) | `ghcr.io/graalsystems/trica:X.Y.Z`, `:X.Y`, `:sha-…` |
+   | Ops image (backup CronJob, amd64 + arm64) | `ghcr.io/graalsystems/trica-ops:X.Y.Z` |
+   | Helm chart | `oci://ghcr.io/graalsystems/charts/trica --version X.Y.Z` |
    | Binaries (the server with the UI embedded), `SHA256SUMS` and its signature bundle, changelog | the GitHub release `vX.Y.Z` |
 
 ## Without GitHub Actions
@@ -32,7 +36,7 @@ binaries), `cosign` (optional), and a GitHub token with `write:packages` and `re
 ```bash
 git switch --detach vX.Y.Z
 scripts/release-version-check.sh vX.Y.Z
-V=X.Y.Z IMAGE=ghcr.io/vargafoundation/trica
+V=X.Y.Z IMAGE=ghcr.io/graalsystems/trica
 echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_USER" --password-stdin
 
 # Images: both architectures in one manifest list, plus the ops image (backup CronJob).
@@ -49,7 +53,7 @@ cosign sign --yes $IMAGE@sha256:DIGEST               # optional, see below
 # Chart, after the image exists.
 helm package charts/trica
 echo "$GITHUB_TOKEN" | helm registry login ghcr.io -u "$GITHUB_USER" --password-stdin
-helm push trica-$V.tgz oci://ghcr.io/vargafoundation/charts
+helm push trica-$V.tgz oci://ghcr.io/graalsystems/charts
 
 # Binaries, the UI embedded in the server, and the release.
 make web-install web-build
@@ -76,12 +80,12 @@ command below. Say in the release notes that the release was published by hand, 
 ## Verifying what you pull
 
 ```bash
-cosign verify ghcr.io/vargafoundation/trica:X.Y.Z \
-  --certificate-identity-regexp '^https://github.com/VargaFoundation/trica/\.github/workflows/release\.yml@refs/tags/v' \
+cosign verify ghcr.io/graalsystems/trica:X.Y.Z \
+  --certificate-identity-regexp '^https://github.com/graalsystems/trica/\.github/workflows/release\.yml@refs/tags/v' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 
 cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json \
-  --certificate-identity-regexp '^https://github.com/VargaFoundation/trica/\.github/workflows/release\.yml@refs/tags/v' \
+  --certificate-identity-regexp '^https://github.com/graalsystems/trica/\.github/workflows/release\.yml@refs/tags/v' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 sha256sum -c SHA256SUMS --ignore-missing
 ```

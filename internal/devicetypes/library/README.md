@@ -191,7 +191,7 @@ Chromium, not in the pinned Playwright image, and **not reduced by `pngquant`** 
 available offline): they are 232 021 B and 90 146 B, under the 2 MiB cap, and a regeneration in
 the pinned image will change their bytes (not their drawing).
 
-**Licence: CC0-1.0.** To the extent possible under law, the Varga Foundation and the trica
+**Licence: CC0-1.0.** To the extent possible under law, the GRAAL.SYSTEMS SAS and the trica
 contributors waive all copyright and related rights to the drawings in `drawings/` and to the PNG
 files of the table below (<https://creativecommons.org/publicdomain/zero/1.0/>), so that they can
 be used anywhere. The model files beside them stay Apache-2.0.

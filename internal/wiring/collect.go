@@ -7,10 +7,10 @@ import (
 
 	// Every collector registers itself in an init function; this is the one
 	// place the server pulls them in.
-	_ "github.com/VargaFoundation/trica/internal/collect/all"
-	"github.com/VargaFoundation/trica/internal/collect/runner"
-	"github.com/VargaFoundation/trica/internal/server"
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	_ "github.com/graalsystems/trica/internal/collect/all"
+	"github.com/graalsystems/trica/internal/collect/runner"
+	"github.com/graalsystems/trica/internal/server"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // collectLockKey is the advisory lock that makes in-server collection a

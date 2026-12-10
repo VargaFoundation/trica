@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/VargaFoundation/trica/internal/store"
+	"github.com/graalsystems/trica/internal/store"
 )
 
 const themeManifest = `{"schema":1,"name":"%s","version":"1.0.0"}`

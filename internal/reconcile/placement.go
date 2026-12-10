@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/VargaFoundation/trica/internal/place"
+	"github.com/graalsystems/trica/internal/place"
 )
 
 // checkPlacements opens a location_conflict on every device this batch touched

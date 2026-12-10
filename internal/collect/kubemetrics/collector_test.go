@@ -3,7 +3,7 @@ package kubemetrics
 import (
 	"testing"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 func TestRecordedCluster(t *testing.T) {

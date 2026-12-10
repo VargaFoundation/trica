@@ -1,8 +1,8 @@
-# Default owners: the integrator stream.
-*                         @VargaFoundation/integrators
+# Default owner: the maintainer.
+*                         @Treydone
 
 # The collector contract is public: any change is a breaking change for
 # third-party collectors.
-/pkg/sdk/                 @VargaFoundation/integrators
-/internal/schema/         @VargaFoundation/integrators
-/docs/adr/                @VargaFoundation/integrators
+/pkg/sdk/                 @Treydone
+/internal/schema/         @Treydone
+/docs/adr/                @Treydone

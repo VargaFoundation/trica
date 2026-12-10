@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/VargaFoundation/trica/pkg/sdk"
+	"github.com/graalsystems/trica/pkg/sdk"
 )
 
 // valued is a series with a given value.

@@ -7,10 +7,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/VargaFoundation/trica/internal/api"
-	"github.com/VargaFoundation/trica/internal/auth"
-	"github.com/VargaFoundation/trica/internal/graph"
-	"github.com/VargaFoundation/trica/internal/mcp"
+	"github.com/graalsystems/trica/internal/api"
+	"github.com/graalsystems/trica/internal/auth"
+	"github.com/graalsystems/trica/internal/graph"
+	"github.com/graalsystems/trica/internal/mcp"
 )
 
 func TestAuthorizerAllow(t *testing.T) {

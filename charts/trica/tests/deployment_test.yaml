@@ -47,13 +47,13 @@ tests:
     chart:
       appVersion: 9.9.9
     asserts:
-      - equal: {path: "spec.template.spec.containers[0].image", value: "ghcr.io/vargafoundation/trica:9.9.9"}
+      - equal: {path: "spec.template.spec.containers[0].image", value: "ghcr.io/graalsystems/trica:9.9.9"}
   - it: pins by digest
     template: templates/deployment.yaml
     set:
       image.digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
     asserts:
-      - equal: {path: "spec.template.spec.containers[0].image", value: "ghcr.io/vargafoundation/trica@sha256:0000000000000000000000000000000000000000000000000000000000000000"}
+      - equal: {path: "spec.template.spec.containers[0].image", value: "ghcr.io/graalsystems/trica@sha256:0000000000000000000000000000000000000000000000000000000000000000"}
 
   - it: mounts each schema overlay and lists it in the configuration
     set:
