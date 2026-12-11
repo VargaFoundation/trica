@@ -366,7 +366,12 @@ func TestOptions(t *testing.T) {
 		{"no options", target("", nil), "option cluster is required"},
 		{"blank cluster", target("", map[string]any{"cluster": "  "}), "option cluster is required"},
 		{"unknown option", target("", map[string]any{"cluster": "lab", "kubeconf": "x"}), "kubeconf"},
-		{"address without kubeconfig", target("https://192.0.2.10:6443", map[string]any{"cluster": "lab"}), "needs the option kubeconfig"},
+		{"address without kubeconfig nor token", target("https://192.0.2.10:6443", map[string]any{"cluster": "lab"}), "needs the option kubeconfig"},
+		{"https URL and token without kubeconfig", withToken(target("https://192.0.2.10:6443", map[string]any{"cluster": "lab"})), ""},
+		{"https URL in capitals", withToken(target("HTTPS://192.0.2.10:6443", map[string]any{"cluster": "lab"})), ""},
+		{"plain http URL is refused, the token would travel in clear", withToken(target("http://192.0.2.10:6443", map[string]any{"cluster": "lab"})), "needs the option kubeconfig"},
+		{"a label is not a URL", withToken(target("lab", map[string]any{"cluster": "lab"})), "needs the option kubeconfig"},
+		{"context without kubeconfig", withToken(target("https://192.0.2.10:6443", map[string]any{"cluster": "lab", "context": "lab"})), "option context needs the option kubeconfig"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c, err := collect.New(tc.target)
@@ -396,4 +401,10 @@ func TestNewWithClients(t *testing.T) {
 	if _, err := NewWithClients(collect.Target{Kind: Kind, Name: "lab"}, kube, dyn); err == nil {
 		t.Error("options are validated on injected clients too")
 	}
+}
+
+// withToken gives a target a bearer token, the password of the form without a kubeconfig.
+func withToken(t collect.Target) collect.Target {
+	t.Password = "env:TRICA_TEST_K8S_TOKEN"
+	return t
 }

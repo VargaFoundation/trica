@@ -112,6 +112,14 @@ targets:
     options:
       cluster: lab
       kubeconfig: /etc/trica/lab.kubeconfig
+
+  - kind: kubernetes           # from outside, no kubeconfig: the URL, a token and the CA
+    name: edge
+    address: https://203.0.113.6:6443
+    password: file:/var/run/secrets/collect/edge-token/token
+    tls: {ca_file: /etc/trica/edge-ca.crt}
+    options:
+      cluster: edge
 ```
 
 `unifi` is the first collector that reaches an Internet service rather than a device on your
