@@ -37,12 +37,12 @@ var Descriptor = collect.Descriptor{
 	Kind:       Kind,
 	Title:      "Kubernetes",
 	Vendors:    []string{"Kubernetes", "KubeVirt", "Argo CD"},
-	Protocol:   "Kubernetes API (list calls), in-cluster or through a kubeconfig",
+	Protocol:   "Kubernetes API (list calls), in-cluster, through a kubeconfig, or an API server URL with a bearer token",
 	Summary:    schema.Label{EN: "Kubernetes clusters: nodes, namespaces, workloads, pods, services, ingresses, KubeVirt virtual machines, and the applications and environments they run (from workload labels and Argo CD).", FR: "Clusters Kubernetes : nœuds, namespaces, charges de travail, pods, services, ingresses, machines virtuelles KubeVirt, et les applications et environnements qu'ils portent (d'après les labels et Argo CD)."},
 	Deployment: collect.DeploymentTarget,
 	Collects:   []string{"application", "component", "component_instance", "endpoint", "environment", "ingress", "interface", "ip_address", "k8s_cluster", "k8s_node", "k8s_service", "namespace", "pod", "vm", "workload"},
 	ReadOnly:   "Only list calls and one GET /version; it never reads a Secret or a ConfigMap, and its ServiceAccount has only get, list and watch (on Argo CD Applications too, when argocd is on).",
-	Address:    "in-cluster, empty, or the API server URL (needs options.kubeconfig)",
+	Address:    "in-cluster, empty, or the API server URL (with options.kubeconfig, or with a password and tls.ca_file)",
 	Username:   collect.Credential{Use: collect.UseUnused},
 	Secret:     collect.Credential{Use: collect.UseOptional, Meaning: "Bearer token; without it the kubeconfig or the in-cluster ServiceAccount is used"},
 	Options:    options{},
@@ -58,9 +58,9 @@ type options struct {
 	// Cluster names the cluster: the k8s_cluster object and the scope of
 	// everything below it. Required.
 	Cluster string `yaml:"cluster" doc:"Required. Name of the cluster: the identity of the k8s_cluster object and the scope of everything below it."`
-	// Kubeconfig is the path of a kubeconfig file, required unless the
-	// target's address is empty or "in-cluster".
-	Kubeconfig string `yaml:"kubeconfig" doc:"Path of a kubeconfig file; required unless the address is empty or in-cluster."`
+	// Kubeconfig is the path of a kubeconfig file, not needed in-cluster nor
+	// when the address is an https URL and the password a bearer token.
+	Kubeconfig string `yaml:"kubeconfig" doc:"Path of a kubeconfig file; not needed in-cluster, nor when the address is an https API server URL with a password (bearer token) and tls.ca_file."`
 	// Context selects a context of the kubeconfig; empty is its current one.
 	Context string `yaml:"context" doc:"Context of the kubeconfig; empty is its current context."`
 	// FinishedPods also collects the pods that have ended (phase Succeeded or
@@ -189,7 +189,15 @@ func newCollector(t collect.Target, connect connectFunc) (*Collector, error) {
 	c := &Collector{target: t, opts: o, connect: connect}
 	if connect == nil {
 		if !c.inCluster() && strings.TrimSpace(o.Kubeconfig) == "" {
-			return nil, fmt.Errorf("target %s: address %q needs the option kubeconfig (or leave the address empty to run in-cluster)", t.Source(), t.Address)
+			// Without a kubeconfig the target itself says everything: an https
+			// URL (a token never travels in clear) and a bearer token.
+			a := strings.ToLower(strings.TrimSpace(t.Address))
+			if !strings.HasPrefix(a, "https://") || t.Password == "" {
+				return nil, fmt.Errorf("target %s: address %q needs the option kubeconfig, or an https:// API server URL with a password (the bearer token) and tls.ca_file (or leave the address empty to run in-cluster)", t.Source(), t.Address)
+			}
+			if strings.TrimSpace(o.Context) != "" {
+				return nil, fmt.Errorf("target %s: option context needs the option kubeconfig", t.Source())
+			}
 		}
 		c.connect = c.connectReal
 	}

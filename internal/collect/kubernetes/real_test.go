@@ -1,6 +1,7 @@
 package kubernetes
 
 import (
+	"encoding/pem"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -180,6 +181,24 @@ func TestRestConfig(t *testing.T) {
 		})
 	}
 
+	t.Run("no kubeconfig: the URL, the token and the CA of the target", func(t *testing.T) {
+		tg := realTarget(t, "https://203.0.113.7:6443", map[string]any{"cluster": "c"})
+		tg.Password = collect.Secret("file:" + tokenFile)
+		tg.TLS.CAFile = ca
+		c, err := newCollector(tg, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		cfg, err := c.restConfig()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if cfg.Host != "https://203.0.113.7:6443" || cfg.BearerToken != "file-token" || cfg.CAFile != ca || cfg.Insecure ||
+			cfg.Username != "" || cfg.UserAgent != userAgent || cfg.QPS != clientQPS {
+			t.Errorf("host %q token %q ca %q insecure %v user %q", cfg.Host, cfg.BearerToken, cfg.CAFile, cfg.Insecure, cfg.Username)
+		}
+	})
+
 	t.Run("in-cluster", func(t *testing.T) {
 		if _, err := os.Stat("/var/run/secrets/kubernetes.io/serviceaccount/token"); err == nil {
 			t.Skip("running inside a cluster: the ServiceAccount token exists")
@@ -309,6 +328,67 @@ func TestRealClients(t *testing.T) {
 	}
 	if seen["/api/v1/nodes"] != 2 || seen["/version"] != 1 || seen["/apis/kubevirt.io/v1/virtualmachineinstances"] != 1 {
 		t.Errorf("requests %v", seen)
+	}
+}
+
+// writeCA writes the test server's certificate, which is its own CA, as PEM.
+func writeCA(t *testing.T, srv *apiServer) string {
+	t.Helper()
+	p := filepath.Join(t.TempDir(), "ca.crt")
+	b := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: srv.Certificate().Raw})
+	if err := os.WriteFile(p, b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
+
+// TestRealClientsWithoutKubeconfig proves the form without a kubeconfig end to
+// end: the API server URL as address, the token as password and the CA as
+// tls.ca_file, with the certificate really verified (no insecure).
+func TestRealClientsWithoutKubeconfig(t *testing.T) {
+	srv := newAPIServer(t)
+	tokenFile := filepath.Join(t.TempDir(), "token")
+	if err := os.WriteFile(tokenFile, []byte("remote-token\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	target := func(ca string) collect.Target {
+		tg := realTarget(t, srv.URL, map[string]any{"cluster": "remote"})
+		tg.Password = collect.Secret("file:" + tokenFile)
+		tg.TLS.CAFile = ca
+		return tg
+	}
+
+	c, err := collect.New(target(writeCA(t, srv)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := collecttest.Run(t, c)[0]
+	if b.Scope != sdk.ScopeFull || !b.Health.OK {
+		t.Fatalf("scope %s health %+v", b.Scope, b.Health)
+	}
+	wantAttrs(t, object(t, b, "cluster"), map[string]any{"api_endpoint": srv.URL})
+	if n := count(b, "k8s_node"); n != 2 {
+		t.Errorf("%d nodes, want 2", n)
+	}
+	for _, r := range srv.requests() {
+		if got := r.Header.Get("Authorization"); got != "Bearer remote-token" {
+			t.Errorf("%s: authorization %q", r.URL.Path, got)
+		}
+	}
+
+	// Without the CA the server's certificate is not trusted: the run fails
+	// on its health, and no token was sent to an unverified server.
+	before := len(srv.requests())
+	c, err = collect.New(target(""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	b = collecttest.Run(t, c)[0]
+	if b.Health == nil || b.Health.OK || !strings.Contains(b.Health.Error, "certificate") || b.Scope != sdk.ScopePartial {
+		t.Errorf("without the CA: scope %s health %+v", b.Scope, b.Health)
+	}
+	if after := len(srv.requests()); after != before {
+		t.Errorf("%d requests reached the server without a verified certificate", after-before)
 	}
 }
 

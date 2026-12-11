@@ -33,15 +33,26 @@ targets:
       cluster: lab
       kubeconfig: /etc/trica/lab.kubeconfig
       context: lab-readonly
+
+  # From outside, without a kubeconfig: the API server URL, a ServiceAccount
+  # token and the CA of the cluster are all the target needs.
+  - kind: kubernetes
+    name: edge
+    address: https://192.0.2.20:6443
+    password: file:/run/secrets/edge-token
+    tls: {ca_file: /etc/trica/edge-ca.crt}
+    options:
+      cluster: edge
 ```
 
 | Where | Setting | Meaning |
 |---|---|---|
 | `address` | empty or `in-cluster` | In-cluster configuration (ServiceAccount token and the `KUBERNETES_SERVICE_*` variables). |
+| `address` | an `https://` URL, without `options.kubeconfig` | The API server itself: `password` (its bearer token) is then required, and `tls.ca_file` names the CA that signed its certificate (without it the system's roots are used, right for a managed cluster with a public certificate). `http://` is refused: the token would travel in clear. |
 | `address` | anything else | Needs `options.kubeconfig`. A value with `://` overrides the server of the kubeconfig's context (a tunnel, a load balancer); any other value is just a label. |
 | `options.cluster` | required | Name of the cluster: the identity of the `k8s_cluster` object and the scope of everything below it. Two clusters need two names, or their objects merge. |
-| `options.kubeconfig` | path | Kubeconfig file. Required unless in-cluster. |
-| `options.context` | name | Context of the kubeconfig; empty is its current context. |
+| `options.kubeconfig` | path | Kubeconfig file. Not needed in-cluster, nor for an `https://` address with a `password`. |
+| `options.context` | name | Context of the kubeconfig; empty is its current context. Refused without `options.kubeconfig`. |
 | `options.finished_pods` | bool, default `false` | Also collects the pods that have ended (phase `Succeeded` or `Failed`). Off by default: on a cluster running CI or batch jobs they outnumber the live pods by far (on one cluster, 2 000 finished Tekton pods out of 2 363 made `pods -A` a 118 MB answer that outlasted the 30 s timeout), and they run nothing. |
 | `password` | secret reference | Optional bearer token (`file:` or `env:`), overrides the kubeconfig's credentials. Never read from the cluster. |
 | `tls.ca_file` | path | CA that signed the API server's certificate. |

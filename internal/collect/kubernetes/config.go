@@ -26,15 +26,23 @@ func (c *Collector) inCluster() bool {
 
 // restConfig builds the client configuration from the target. It never reads
 // a Secret of the cluster: the credentials are the pod's ServiceAccount, a
-// kubeconfig file, or a bearer token referenced by the target's password.
+// kubeconfig file, or a bearer token referenced by the target's password; a
+// remote cluster needs no kubeconfig when the address is its API server URL
+// and the password its token.
 func (c *Collector) restConfig() (*rest.Config, error) {
 	var cfg *rest.Config
-	if c.inCluster() {
+	switch {
+	case c.inCluster():
 		var err error
 		if cfg, err = rest.InClusterConfig(); err != nil {
 			return nil, fmt.Errorf("in-cluster configuration: %w", err)
 		}
-	} else {
+	case strings.TrimSpace(c.opts.Kubeconfig) == "":
+		// No kubeconfig: the address is the API server URL, the password its
+		// bearer token (applied below) and tls.ca_file the CA that signed its
+		// certificate; New refuses this form without an https URL and a token.
+		cfg = &rest.Config{Host: strings.TrimSpace(c.target.Address)}
+	default:
 		rules := &clientcmd.ClientConfigLoadingRules{ExplicitPath: strings.TrimSpace(c.opts.Kubeconfig)}
 		overrides := &clientcmd.ConfigOverrides{CurrentContext: strings.TrimSpace(c.opts.Context)}
 		// An address that is a URL overrides the server of the kubeconfig
